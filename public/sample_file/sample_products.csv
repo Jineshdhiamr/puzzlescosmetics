@@ -1,0 +1,2 @@
+image,name,batchno,type,brand,category,unit_code,cost,price,product_details,variant_name,item_code,additional_price,tax_method,product_tax,hsn_code
+,1901A,300325,standard,Gupta Creation,Trophy,PCS,1000,2000,this is test product with variant,"S,M,L","S-9999,M-9999,L-9999","0,0,10",2,1,1234567

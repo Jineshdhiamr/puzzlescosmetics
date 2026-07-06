@@ -1,0 +1,2394 @@
+
+
+CREATE TABLE `accounts` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `account_no` varchar(191) NOT NULL,
+  `name` varchar(191) NOT NULL,
+  `initial_balance` double DEFAULT NULL,
+  `total_balance` double NOT NULL,
+  `note` text DEFAULT NULL,
+  `is_default` tinyint(1) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO accounts VALUES("1","11111","Sales Account","1000","1000","this is first account","1","1","2018-12-18 02:58:02","2019-01-20 09:59:06");
+INSERT INTO accounts VALUES("3","21211","Sa","","0","","0","1","2018-12-18 02:58:56","2019-01-20 09:59:06");
+
+
+
+CREATE TABLE `adjustments` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `document` varchar(191) DEFAULT NULL,
+  `total_qty` double NOT NULL,
+  `item` int(11) NOT NULL,
+  `note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `attendances` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `date` date NOT NULL,
+  `employee_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `checkin` varchar(191) NOT NULL,
+  `checkout` varchar(191) NOT NULL,
+  `status` int(11) NOT NULL,
+  `note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `billers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `image` varchar(191) DEFAULT NULL,
+  `company_name` varchar(191) NOT NULL,
+  `vat_number` varchar(191) DEFAULT NULL,
+  `email` varchar(191) NOT NULL,
+  `phone_number` varchar(191) NOT NULL,
+  `address` varchar(191) NOT NULL,
+  `city` varchar(191) NOT NULL,
+  `state` varchar(191) DEFAULT NULL,
+  `postal_code` varchar(191) DEFAULT NULL,
+  `country` varchar(191) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO billers VALUES("1","Dip Dhimmar","","JK INDIA ENTERPRICE","","dhimmardip30@gmail.com","6352788086","Hatfaliya, Surali, Bardoli,","Surat","Gujarat","394340","India","1","2025-03-24 16:59:32","2025-03-24 16:59:32");
+INSERT INTO billers VALUES("2","MAHAVIR SPORTS","","MAHAVIR SPORTS","","DUMMY@GMAIL.COM","9872980384","JALANDHAR","JALANDHAR","PUNJAB","144021","INDIA","1","2025-04-05 15:26:15","2025-04-05 15:26:15");
+
+
+
+CREATE TABLE `brands` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(191) NOT NULL,
+  `image` varchar(191) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO brands VALUES("1","SS","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("2","SG","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("3","GLS","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("4","GUPTA CREATIONS","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("5","KN TRADERS","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("6","NIZAM METAL WORKS","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("7","YORK INTERNATIONAL","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("8","MAHAVIR SPORTS","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("9","OTHERS","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("10","BR EXPORTS","","1","2025-03-24 17:19:36","2025-03-24 17:19:36");
+INSERT INTO brands VALUES("11","Gupta Creation","","1","2025-03-26 13:36:37","2025-03-26 13:36:37");
+
+
+
+CREATE TABLE `cash_registers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `cash_in_hand` double NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `status` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `categories` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `image` varchar(191) DEFAULT NULL,
+  `parent_id` int(11) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO categories VALUES("1","CRICKET BAT","20250324050421.png","","1","2025-03-24 17:04:21","2025-03-24 17:13:41");
+INSERT INTO categories VALUES("2","TROPHY","20250324050959.jpg","","1","2025-03-24 17:09:59","2025-03-24 17:09:59");
+INSERT INTO categories VALUES("3","GRIP","","","1","2025-03-24 17:11:45","2025-03-24 17:11:45");
+INSERT INTO categories VALUES("4","GLOVES","","","1","2025-03-24 17:11:54","2025-03-24 17:11:54");
+INSERT INTO categories VALUES("5","STUMPS","","","1","2025-03-24 17:12:18","2025-03-24 17:12:18");
+INSERT INTO categories VALUES("6","BAILS","","","1","2025-03-24 17:12:23","2025-04-03 19:06:05");
+INSERT INTO categories VALUES("7","ABDOMINAL GUARDS","","","1","2025-03-24 17:12:57","2025-03-24 17:12:57");
+INSERT INTO categories VALUES("8","CRICKET KIT","","","1","2025-03-24 17:13:05","2025-03-24 17:13:05");
+INSERT INTO categories VALUES("9","CRICKET BALL","","","1","2025-03-24 17:13:11","2025-03-24 17:13:25");
+INSERT INTO categories VALUES("10","MEDAL","","2","1","2025-03-24 17:14:04","2025-03-24 17:14:04");
+INSERT INTO categories VALUES("11","CRICKET HELMET","","","1","2025-03-29 18:04:08","2025-03-29 18:04:08");
+INSERT INTO categories VALUES("12","CRICKET KIT BAG","","","1","2025-03-29 18:04:32","2025-03-29 18:04:32");
+INSERT INTO categories VALUES("13","OTHERS","","","1","2025-04-01 15:32:28","2025-04-01 15:32:28");
+INSERT INTO categories VALUES("14","OTHER","","","1","2025-04-01 15:38:58","2025-04-01 15:38:58");
+
+
+
+CREATE TABLE `coupons` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `code` varchar(191) NOT NULL,
+  `type` varchar(191) NOT NULL,
+  `amount` double NOT NULL,
+  `minimum_amount` double DEFAULT NULL,
+  `quantity` int(11) NOT NULL,
+  `used` int(11) NOT NULL,
+  `expired_date` date NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `currencies` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `code` varchar(191) NOT NULL,
+  `exchange_rate` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO currencies VALUES("1","Indian Rupee","INR","1","2020-11-01 00:22:58","2025-03-24 16:48:05");
+
+
+
+CREATE TABLE `customer_groups` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `percentage` varchar(191) NOT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO customer_groups VALUES("1","WALK IN","0","1","2025-03-31 14:05:27","2025-03-31 14:05:27");
+INSERT INTO customer_groups VALUES("2","KISHAN","0","1","2025-03-31 14:07:50","2025-03-31 14:07:50");
+INSERT INTO customer_groups VALUES("3","DHAVAL","0","1","2025-03-31 14:07:50","2025-03-31 14:07:50");
+INSERT INTO customer_groups VALUES("4","JAIMIN","0","1","2025-03-31 14:07:50","2025-03-31 14:07:50");
+INSERT INTO customer_groups VALUES("5","DIP","0","1","2025-03-31 14:07:50","2025-03-31 14:07:50");
+INSERT INTO customer_groups VALUES("6","OTHERS","0","1","2025-03-31 14:07:50","2025-03-31 14:07:50");
+
+
+
+CREATE TABLE `customers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `customer_group_id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `name` varchar(191) NOT NULL,
+  `company_name` varchar(191) DEFAULT NULL,
+  `email` varchar(191) DEFAULT NULL,
+  `phone_number` varchar(191) NOT NULL,
+  `tax_no` varchar(191) DEFAULT NULL,
+  `address` varchar(191) NOT NULL,
+  `city` varchar(191) NOT NULL,
+  `state` varchar(191) DEFAULT NULL,
+  `postal_code` varchar(191) DEFAULT NULL,
+  `country` varchar(191) DEFAULT NULL,
+  `points` double DEFAULT NULL,
+  `deposit` double DEFAULT NULL,
+  `expense` double DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO customers VALUES("1","6","","KISHAN","","","9909594851","","SURALI","SURAT","","","","14","","","1","2025-03-31 14:08:59","2025-04-01 14:29:19");
+INSERT INTO customers VALUES("2","1","","PRINCE","","","9313099434","","MADHI","SURAT","","","","14","","","1","2025-03-31 19:04:08","2025-03-31 19:05:53");
+
+
+
+CREATE TABLE `deliveries` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `sale_id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `address` text NOT NULL,
+  `delivered_by` varchar(191) DEFAULT NULL,
+  `recieved_by` varchar(191) DEFAULT NULL,
+  `file` varchar(191) DEFAULT NULL,
+  `note` varchar(191) DEFAULT NULL,
+  `status` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `departments` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `deposits` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `amount` double NOT NULL,
+  `customer_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `employees` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `email` varchar(191) NOT NULL,
+  `phone_number` varchar(191) NOT NULL,
+  `department_id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `image` varchar(191) DEFAULT NULL,
+  `address` varchar(191) DEFAULT NULL,
+  `city` varchar(191) DEFAULT NULL,
+  `country` varchar(191) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `expense_categories` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `code` varchar(191) NOT NULL,
+  `name` varchar(191) NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `expenses` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `expense_category_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `cash_register_id` int(11) DEFAULT NULL,
+  `amount` double NOT NULL,
+  `note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `failed_jobs` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `connection` text NOT NULL,
+  `queue` text NOT NULL,
+  `payload` longtext NOT NULL,
+  `exception` longtext NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `general_settings` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `site_title` varchar(191) NOT NULL,
+  `site_logo` varchar(191) DEFAULT NULL,
+  `is_rtl` tinyint(1) DEFAULT NULL,
+  `currency` varchar(191) NOT NULL,
+  `staff_access` varchar(191) NOT NULL,
+  `date_format` varchar(191) NOT NULL,
+  `developed_by` varchar(191) DEFAULT NULL,
+  `invoice_format` varchar(191) DEFAULT NULL,
+  `state` int(11) DEFAULT NULL,
+  `theme` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `currency_position` varchar(191) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO general_settings VALUES("1","BHARATH SPORTS CO.","20250324044655.jpg","0","1","own","d/m/Y","JK INDIA ENTERPRISE","standard","1","default.css","2018-07-06 06:13:11","2025-03-24 16:48:24","prefix");
+
+
+
+CREATE TABLE `gift_card_recharges` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `gift_card_id` int(11) NOT NULL,
+  `amount` double NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `gift_cards` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `card_no` varchar(191) NOT NULL,
+  `amount` double NOT NULL,
+  `expense` double NOT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `expired_date` date DEFAULT NULL,
+  `created_by` int(11) NOT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `holidays` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `from_date` date NOT NULL,
+  `to_date` date NOT NULL,
+  `note` text DEFAULT NULL,
+  `is_approved` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `hrm_settings` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `checkin` varchar(191) NOT NULL,
+  `checkout` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO hrm_settings VALUES("1","10:00am","6:00pm","2019-01-02 02:20:08","2019-01-02 04:20:53");
+
+
+
+CREATE TABLE `languages` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `code` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO languages VALUES("1","en","2018-07-07 22:59:17","2019-12-24 17:34:20");
+
+
+
+CREATE TABLE `migrations` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `migration` varchar(191) NOT NULL,
+  `batch` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=145 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO migrations VALUES("1","2014_10_12_000000_create_users_table","1");
+INSERT INTO migrations VALUES("2","2014_10_12_100000_create_password_resets_table","1");
+INSERT INTO migrations VALUES("3","2018_02_17_060412_create_categories_table","1");
+INSERT INTO migrations VALUES("4","2018_02_20_035727_create_brands_table","1");
+INSERT INTO migrations VALUES("5","2018_02_25_100635_create_suppliers_table","1");
+INSERT INTO migrations VALUES("6","2018_02_27_101619_create_warehouse_table","1");
+INSERT INTO migrations VALUES("7","2018_03_03_040448_create_units_table","1");
+INSERT INTO migrations VALUES("8","2018_03_04_041317_create_taxes_table","1");
+INSERT INTO migrations VALUES("9","2018_03_10_061915_create_customer_groups_table","1");
+INSERT INTO migrations VALUES("10","2018_03_10_090534_create_customers_table","1");
+INSERT INTO migrations VALUES("11","2018_03_11_095547_create_billers_table","1");
+INSERT INTO migrations VALUES("12","2018_04_05_054401_create_products_table","1");
+INSERT INTO migrations VALUES("13","2018_04_06_133606_create_purchases_table","1");
+INSERT INTO migrations VALUES("14","2018_04_06_154600_create_product_purchases_table","1");
+INSERT INTO migrations VALUES("15","2018_04_06_154915_create_product_warhouse_table","1");
+INSERT INTO migrations VALUES("16","2018_04_10_085927_create_sales_table","1");
+INSERT INTO migrations VALUES("17","2018_04_10_090133_create_product_sales_table","1");
+INSERT INTO migrations VALUES("18","2018_04_10_090254_create_payments_table","1");
+INSERT INTO migrations VALUES("19","2018_04_10_090341_create_payment_with_cheque_table","1");
+INSERT INTO migrations VALUES("20","2018_04_10_090509_create_payment_with_credit_card_table","1");
+INSERT INTO migrations VALUES("21","2018_04_13_121436_create_quotation_table","1");
+INSERT INTO migrations VALUES("22","2018_04_13_122324_create_product_quotation_table","1");
+INSERT INTO migrations VALUES("23","2018_04_14_121802_create_transfers_table","1");
+INSERT INTO migrations VALUES("24","2018_04_14_121913_create_product_transfer_table","1");
+INSERT INTO migrations VALUES("25","2018_05_13_082847_add_payment_id_and_change_sale_id_to_payments_table","2");
+INSERT INTO migrations VALUES("26","2018_05_13_090906_change_customer_id_to_payment_with_credit_card_table","3");
+INSERT INTO migrations VALUES("27","2018_05_20_054532_create_adjustments_table","4");
+INSERT INTO migrations VALUES("28","2018_05_20_054859_create_product_adjustments_table","4");
+INSERT INTO migrations VALUES("29","2018_05_21_163419_create_returns_table","5");
+INSERT INTO migrations VALUES("30","2018_05_21_163443_create_product_returns_table","5");
+INSERT INTO migrations VALUES("31","2018_06_02_050905_create_roles_table","6");
+INSERT INTO migrations VALUES("32","2018_06_02_073430_add_columns_to_users_table","7");
+INSERT INTO migrations VALUES("33","2018_06_03_053738_create_permission_tables","8");
+INSERT INTO migrations VALUES("36","2018_06_21_063736_create_pos_setting_table","9");
+INSERT INTO migrations VALUES("37","2018_06_21_094155_add_user_id_to_sales_table","10");
+INSERT INTO migrations VALUES("38","2018_06_21_101529_add_user_id_to_purchases_table","11");
+INSERT INTO migrations VALUES("39","2018_06_21_103512_add_user_id_to_transfers_table","12");
+INSERT INTO migrations VALUES("40","2018_06_23_061058_add_user_id_to_quotations_table","13");
+INSERT INTO migrations VALUES("41","2018_06_23_082427_add_is_deleted_to_users_table","14");
+INSERT INTO migrations VALUES("42","2018_06_25_043308_change_email_to_users_table","15");
+INSERT INTO migrations VALUES("43","2018_07_06_115449_create_general_settings_table","16");
+INSERT INTO migrations VALUES("44","2018_07_08_043944_create_languages_table","17");
+INSERT INTO migrations VALUES("45","2018_07_11_102144_add_user_id_to_returns_table","18");
+INSERT INTO migrations VALUES("46","2018_07_11_102334_add_user_id_to_payments_table","18");
+INSERT INTO migrations VALUES("47","2018_07_22_130541_add_digital_to_products_table","19");
+INSERT INTO migrations VALUES("49","2018_07_24_154250_create_deliveries_table","20");
+INSERT INTO migrations VALUES("50","2018_08_16_053336_create_expense_categories_table","21");
+INSERT INTO migrations VALUES("51","2018_08_17_115415_create_expenses_table","22");
+INSERT INTO migrations VALUES("55","2018_08_18_050418_create_gift_cards_table","23");
+INSERT INTO migrations VALUES("56","2018_08_19_063119_create_payment_with_gift_card_table","24");
+INSERT INTO migrations VALUES("57","2018_08_25_042333_create_gift_card_recharges_table","25");
+INSERT INTO migrations VALUES("58","2018_08_25_101354_add_deposit_expense_to_customers_table","26");
+INSERT INTO migrations VALUES("59","2018_08_26_043801_create_deposits_table","27");
+INSERT INTO migrations VALUES("60","2018_09_02_044042_add_keybord_active_to_pos_setting_table","28");
+INSERT INTO migrations VALUES("61","2018_09_09_092713_create_payment_with_paypal_table","29");
+INSERT INTO migrations VALUES("62","2018_09_10_051254_add_currency_to_general_settings_table","30");
+INSERT INTO migrations VALUES("63","2018_10_22_084118_add_biller_and_store_id_to_users_table","31");
+INSERT INTO migrations VALUES("65","2018_10_26_034927_create_coupons_table","32");
+INSERT INTO migrations VALUES("66","2018_10_27_090857_add_coupon_to_sales_table","33");
+INSERT INTO migrations VALUES("67","2018_11_07_070155_add_currency_position_to_general_settings_table","34");
+INSERT INTO migrations VALUES("68","2018_11_19_094650_add_combo_to_products_table","35");
+INSERT INTO migrations VALUES("69","2018_12_09_043712_create_accounts_table","36");
+INSERT INTO migrations VALUES("70","2018_12_17_112253_add_is_default_to_accounts_table","37");
+INSERT INTO migrations VALUES("71","2018_12_19_103941_add_account_id_to_payments_table","38");
+INSERT INTO migrations VALUES("72","2018_12_20_065900_add_account_id_to_expenses_table","39");
+INSERT INTO migrations VALUES("73","2018_12_20_082753_add_account_id_to_returns_table","40");
+INSERT INTO migrations VALUES("74","2018_12_26_064330_create_return_purchases_table","41");
+INSERT INTO migrations VALUES("75","2018_12_26_144210_create_purchase_product_return_table","42");
+INSERT INTO migrations VALUES("76","2018_12_26_144708_create_purchase_product_return_table","43");
+INSERT INTO migrations VALUES("77","2018_12_27_110018_create_departments_table","44");
+INSERT INTO migrations VALUES("78","2018_12_30_054844_create_employees_table","45");
+INSERT INTO migrations VALUES("79","2018_12_31_125210_create_payrolls_table","46");
+INSERT INTO migrations VALUES("80","2018_12_31_150446_add_department_id_to_employees_table","47");
+INSERT INTO migrations VALUES("81","2019_01_01_062708_add_user_id_to_expenses_table","48");
+INSERT INTO migrations VALUES("82","2019_01_02_075644_create_hrm_settings_table","49");
+INSERT INTO migrations VALUES("83","2019_01_02_090334_create_attendances_table","50");
+INSERT INTO migrations VALUES("84","2019_01_27_160956_add_three_columns_to_general_settings_table","51");
+INSERT INTO migrations VALUES("85","2019_02_15_183303_create_stock_counts_table","52");
+INSERT INTO migrations VALUES("86","2019_02_17_101604_add_is_adjusted_to_stock_counts_table","53");
+INSERT INTO migrations VALUES("87","2019_04_13_101707_add_tax_no_to_customers_table","54");
+INSERT INTO migrations VALUES("89","2019_10_14_111455_create_holidays_table","55");
+INSERT INTO migrations VALUES("90","2019_11_13_145619_add_is_variant_to_products_table","56");
+INSERT INTO migrations VALUES("91","2019_11_13_150206_create_product_variants_table","57");
+INSERT INTO migrations VALUES("92","2019_11_13_153828_create_variants_table","57");
+INSERT INTO migrations VALUES("93","2019_11_25_134041_add_qty_to_product_variants_table","58");
+INSERT INTO migrations VALUES("94","2019_11_25_134922_add_variant_id_to_product_purchases_table","58");
+INSERT INTO migrations VALUES("95","2019_11_25_145341_add_variant_id_to_product_warehouse_table","58");
+INSERT INTO migrations VALUES("96","2019_11_29_182201_add_variant_id_to_product_sales_table","59");
+INSERT INTO migrations VALUES("97","2019_12_04_121311_add_variant_id_to_product_quotation_table","60");
+INSERT INTO migrations VALUES("98","2019_12_05_123802_add_variant_id_to_product_transfer_table","61");
+INSERT INTO migrations VALUES("100","2019_12_08_114954_add_variant_id_to_product_returns_table","62");
+INSERT INTO migrations VALUES("101","2019_12_08_203146_add_variant_id_to_purchase_product_return_table","63");
+INSERT INTO migrations VALUES("102","2020_02_28_103340_create_money_transfers_table","64");
+INSERT INTO migrations VALUES("103","2020_07_01_193151_add_image_to_categories_table","65");
+INSERT INTO migrations VALUES("105","2020_09_26_130426_add_user_id_to_deliveries_table","66");
+INSERT INTO migrations VALUES("107","2020_10_11_125457_create_cash_registers_table","67");
+INSERT INTO migrations VALUES("108","2020_10_13_155019_add_cash_register_id_to_sales_table","68");
+INSERT INTO migrations VALUES("109","2020_10_13_172624_add_cash_register_id_to_returns_table","69");
+INSERT INTO migrations VALUES("110","2020_10_17_212338_add_cash_register_id_to_payments_table","70");
+INSERT INTO migrations VALUES("111","2020_10_18_124200_add_cash_register_id_to_expenses_table","71");
+INSERT INTO migrations VALUES("112","2020_10_21_121632_add_developed_by_to_general_settings_table","72");
+INSERT INTO migrations VALUES("113","2019_08_19_000000_create_failed_jobs_table","73");
+INSERT INTO migrations VALUES("114","2020_10_30_135557_create_notifications_table","73");
+INSERT INTO migrations VALUES("115","2020_11_01_044954_create_currencies_table","74");
+INSERT INTO migrations VALUES("116","2020_11_01_140736_add_price_to_product_warehouse_table","75");
+INSERT INTO migrations VALUES("117","2020_11_02_050633_add_is_diff_price_to_products_table","76");
+INSERT INTO migrations VALUES("118","2020_11_09_055222_add_user_id_to_customers_table","77");
+INSERT INTO migrations VALUES("119","2020_11_17_054806_add_invoice_format_to_general_settings_table","78");
+INSERT INTO migrations VALUES("120","2021_02_10_074859_add_variant_id_to_product_adjustments_table","79");
+INSERT INTO migrations VALUES("121","2021_03_07_093606_create_product_batches_table","80");
+INSERT INTO migrations VALUES("122","2021_03_07_093759_add_product_batch_id_to_product_warehouse_table","80");
+INSERT INTO migrations VALUES("123","2021_03_07_093900_add_product_batch_id_to_product_purchases_table","80");
+INSERT INTO migrations VALUES("124","2021_03_11_132603_add_product_batch_id_to_product_sales_table","81");
+INSERT INTO migrations VALUES("127","2021_03_25_125421_add_is_batch_to_products_table","82");
+INSERT INTO migrations VALUES("128","2021_05_19_120127_add_product_batch_id_to_product_returns_table","82");
+INSERT INTO migrations VALUES("130","2021_05_22_105611_add_product_batch_id_to_purchase_product_return_table","83");
+INSERT INTO migrations VALUES("131","2021_05_23_124848_add_product_batch_id_to_product_transfer_table","84");
+INSERT INTO migrations VALUES("132","2021_05_26_153106_add_product_batch_id_to_product_quotation_table","85");
+INSERT INTO migrations VALUES("133","2021_06_08_213007_create_reward_point_settings_table","86");
+INSERT INTO migrations VALUES("134","2021_06_16_104155_add_points_to_customers_table","87");
+INSERT INTO migrations VALUES("135","2021_06_17_101057_add_used_points_to_payments_table","88");
+INSERT INTO migrations VALUES("136","2021_07_06_132716_add_variant_list_to_products_table","89");
+INSERT INTO migrations VALUES("137","2021_09_27_161141_add_is_imei_to_products_table","90");
+INSERT INTO migrations VALUES("138","2021_09_28_170052_add_imei_number_to_product_warehouse_table","91");
+INSERT INTO migrations VALUES("139","2021_09_28_170126_add_imei_number_to_product_purchases_table","91");
+INSERT INTO migrations VALUES("140","2021_10_03_170652_add_imei_number_to_product_sales_table","92");
+INSERT INTO migrations VALUES("141","2021_10_10_145214_add_imei_number_to_product_returns_table","93");
+INSERT INTO migrations VALUES("142","2021_10_11_104504_add_imei_number_to_product_transfer_table","94");
+INSERT INTO migrations VALUES("143","2021_10_12_160107_add_imei_number_to_purchase_product_return_table","95");
+INSERT INTO migrations VALUES("144","2021_10_12_205146_add_is_rtl_to_general_settings_table","96");
+
+
+
+CREATE TABLE `money_transfers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `from_account_id` int(11) NOT NULL,
+  `to_account_id` int(11) NOT NULL,
+  `amount` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `notifications` (
+  `id` char(36) NOT NULL,
+  `type` varchar(191) NOT NULL,
+  `notifiable_type` varchar(191) NOT NULL,
+  `notifiable_id` bigint(20) unsigned NOT NULL,
+  `data` text NOT NULL,
+  `read_at` timestamp NULL DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `notifications_notifiable_type_notifiable_id_index` (`notifiable_type`,`notifiable_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `password_resets` (
+  `email` varchar(191) NOT NULL,
+  `token` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  KEY `password_resets_email_index` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `payment_with_cheque` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `payment_id` int(11) NOT NULL,
+  `cheque_no` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `payment_with_credit_card` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `payment_id` int(11) NOT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `customer_stripe_id` varchar(191) DEFAULT NULL,
+  `charge_id` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `payment_with_gift_card` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `payment_id` int(11) NOT NULL,
+  `gift_card_id` int(11) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `payment_with_paypal` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `payment_id` int(11) NOT NULL,
+  `transaction_id` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `payments` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `payment_reference` varchar(191) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `purchase_id` int(11) DEFAULT NULL,
+  `sale_id` int(11) DEFAULT NULL,
+  `cash_register_id` int(11) DEFAULT NULL,
+  `account_id` int(11) NOT NULL,
+  `amount` double NOT NULL,
+  `used_points` double DEFAULT NULL,
+  `change` double NOT NULL,
+  `paying_method` varchar(191) NOT NULL,
+  `payment_note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `payrolls` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `employee_id` int(11) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `amount` double NOT NULL,
+  `paying_method` varchar(191) NOT NULL,
+  `note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `permissions` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `guard_name` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=106 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO permissions VALUES("4","products-edit","web","2018-06-03 01:00:09","2018-06-03 01:00:09");
+INSERT INTO permissions VALUES("5","products-delete","web","2018-06-03 22:54:22","2018-06-03 22:54:22");
+INSERT INTO permissions VALUES("6","products-add","web","2018-06-04 00:34:14","2018-06-04 00:34:14");
+INSERT INTO permissions VALUES("7","products-index","web","2018-06-04 03:34:27","2018-06-04 03:34:27");
+INSERT INTO permissions VALUES("8","purchases-index","web","2018-06-04 08:03:19","2018-06-04 08:03:19");
+INSERT INTO permissions VALUES("9","purchases-add","web","2018-06-04 08:12:25","2018-06-04 08:12:25");
+INSERT INTO permissions VALUES("10","purchases-edit","web","2018-06-04 09:47:36","2018-06-04 09:47:36");
+INSERT INTO permissions VALUES("11","purchases-delete","web","2018-06-04 09:47:36","2018-06-04 09:47:36");
+INSERT INTO permissions VALUES("12","sales-index","web","2018-06-04 10:49:08","2018-06-04 10:49:08");
+INSERT INTO permissions VALUES("13","sales-add","web","2018-06-04 10:49:52","2018-06-04 10:49:52");
+INSERT INTO permissions VALUES("14","sales-edit","web","2018-06-04 10:49:52","2018-06-04 10:49:52");
+INSERT INTO permissions VALUES("15","sales-delete","web","2018-06-04 10:49:53","2018-06-04 10:49:53");
+INSERT INTO permissions VALUES("16","quotes-index","web","2018-06-04 22:05:10","2018-06-04 22:05:10");
+INSERT INTO permissions VALUES("17","quotes-add","web","2018-06-04 22:05:10","2018-06-04 22:05:10");
+INSERT INTO permissions VALUES("18","quotes-edit","web","2018-06-04 22:05:10","2018-06-04 22:05:10");
+INSERT INTO permissions VALUES("19","quotes-delete","web","2018-06-04 22:05:10","2018-06-04 22:05:10");
+INSERT INTO permissions VALUES("20","transfers-index","web","2018-06-04 22:30:03","2018-06-04 22:30:03");
+INSERT INTO permissions VALUES("21","transfers-add","web","2018-06-04 22:30:03","2018-06-04 22:30:03");
+INSERT INTO permissions VALUES("22","transfers-edit","web","2018-06-04 22:30:03","2018-06-04 22:30:03");
+INSERT INTO permissions VALUES("23","transfers-delete","web","2018-06-04 22:30:03","2018-06-04 22:30:03");
+INSERT INTO permissions VALUES("24","returns-index","web","2018-06-04 22:50:24","2018-06-04 22:50:24");
+INSERT INTO permissions VALUES("25","returns-add","web","2018-06-04 22:50:24","2018-06-04 22:50:24");
+INSERT INTO permissions VALUES("26","returns-edit","web","2018-06-04 22:50:25","2018-06-04 22:50:25");
+INSERT INTO permissions VALUES("27","returns-delete","web","2018-06-04 22:50:25","2018-06-04 22:50:25");
+INSERT INTO permissions VALUES("28","customers-index","web","2018-06-04 23:15:54","2018-06-04 23:15:54");
+INSERT INTO permissions VALUES("29","customers-add","web","2018-06-04 23:15:55","2018-06-04 23:15:55");
+INSERT INTO permissions VALUES("30","customers-edit","web","2018-06-04 23:15:55","2018-06-04 23:15:55");
+INSERT INTO permissions VALUES("31","customers-delete","web","2018-06-04 23:15:55","2018-06-04 23:15:55");
+INSERT INTO permissions VALUES("32","suppliers-index","web","2018-06-04 23:40:12","2018-06-04 23:40:12");
+INSERT INTO permissions VALUES("33","suppliers-add","web","2018-06-04 23:40:12","2018-06-04 23:40:12");
+INSERT INTO permissions VALUES("34","suppliers-edit","web","2018-06-04 23:40:12","2018-06-04 23:40:12");
+INSERT INTO permissions VALUES("35","suppliers-delete","web","2018-06-04 23:40:12","2018-06-04 23:40:12");
+INSERT INTO permissions VALUES("36","product-report","web","2018-06-24 23:05:33","2018-06-24 23:05:33");
+INSERT INTO permissions VALUES("37","purchase-report","web","2018-06-24 23:24:56","2018-06-24 23:24:56");
+INSERT INTO permissions VALUES("38","sale-report","web","2018-06-24 23:33:13","2018-06-24 23:33:13");
+INSERT INTO permissions VALUES("39","customer-report","web","2018-06-24 23:36:51","2018-06-24 23:36:51");
+INSERT INTO permissions VALUES("40","due-report","web","2018-06-24 23:39:52","2018-06-24 23:39:52");
+INSERT INTO permissions VALUES("41","users-index","web","2018-06-25 00:00:10","2018-06-25 00:00:10");
+INSERT INTO permissions VALUES("42","users-add","web","2018-06-25 00:00:10","2018-06-25 00:00:10");
+INSERT INTO permissions VALUES("43","users-edit","web","2018-06-25 00:01:30","2018-06-25 00:01:30");
+INSERT INTO permissions VALUES("44","users-delete","web","2018-06-25 00:01:30","2018-06-25 00:01:30");
+INSERT INTO permissions VALUES("45","profit-loss","web","2018-07-14 21:50:05","2018-07-14 21:50:05");
+INSERT INTO permissions VALUES("46","best-seller","web","2018-07-14 22:01:38","2018-07-14 22:01:38");
+INSERT INTO permissions VALUES("47","daily-sale","web","2018-07-14 22:24:21","2018-07-14 22:24:21");
+INSERT INTO permissions VALUES("48","monthly-sale","web","2018-07-14 22:30:41","2018-07-14 22:30:41");
+INSERT INTO permissions VALUES("49","daily-purchase","web","2018-07-14 22:36:46","2018-07-14 22:36:46");
+INSERT INTO permissions VALUES("50","monthly-purchase","web","2018-07-14 22:48:17","2018-07-14 22:48:17");
+INSERT INTO permissions VALUES("51","payment-report","web","2018-07-14 23:10:41","2018-07-14 23:10:41");
+INSERT INTO permissions VALUES("52","warehouse-stock-report","web","2018-07-14 23:16:55","2018-07-14 23:16:55");
+INSERT INTO permissions VALUES("53","product-qty-alert","web","2018-07-14 23:33:21","2018-07-14 23:33:21");
+INSERT INTO permissions VALUES("54","supplier-report","web","2018-07-30 03:00:01","2018-07-30 03:00:01");
+INSERT INTO permissions VALUES("55","expenses-index","web","2018-09-05 01:07:10","2018-09-05 01:07:10");
+INSERT INTO permissions VALUES("56","expenses-add","web","2018-09-05 01:07:10","2018-09-05 01:07:10");
+INSERT INTO permissions VALUES("57","expenses-edit","web","2018-09-05 01:07:10","2018-09-05 01:07:10");
+INSERT INTO permissions VALUES("58","expenses-delete","web","2018-09-05 01:07:11","2018-09-05 01:07:11");
+INSERT INTO permissions VALUES("59","general_setting","web","2018-10-19 23:10:04","2018-10-19 23:10:04");
+INSERT INTO permissions VALUES("60","mail_setting","web","2018-10-19 23:10:04","2018-10-19 23:10:04");
+INSERT INTO permissions VALUES("61","pos_setting","web","2018-10-19 23:10:04","2018-10-19 23:10:04");
+INSERT INTO permissions VALUES("62","hrm_setting","web","2019-01-02 10:30:23","2019-01-02 10:30:23");
+INSERT INTO permissions VALUES("63","purchase-return-index","web","2019-01-02 21:45:14","2019-01-02 21:45:14");
+INSERT INTO permissions VALUES("64","purchase-return-add","web","2019-01-02 21:45:14","2019-01-02 21:45:14");
+INSERT INTO permissions VALUES("65","purchase-return-edit","web","2019-01-02 21:45:14","2019-01-02 21:45:14");
+INSERT INTO permissions VALUES("66","purchase-return-delete","web","2019-01-02 21:45:14","2019-01-02 21:45:14");
+INSERT INTO permissions VALUES("67","account-index","web","2019-01-02 22:06:13","2019-01-02 22:06:13");
+INSERT INTO permissions VALUES("68","balance-sheet","web","2019-01-02 22:06:14","2019-01-02 22:06:14");
+INSERT INTO permissions VALUES("69","account-statement","web","2019-01-02 22:06:14","2019-01-02 22:06:14");
+INSERT INTO permissions VALUES("70","department","web","2019-01-02 22:30:01","2019-01-02 22:30:01");
+INSERT INTO permissions VALUES("71","attendance","web","2019-01-02 22:30:01","2019-01-02 22:30:01");
+INSERT INTO permissions VALUES("72","payroll","web","2019-01-02 22:30:01","2019-01-02 22:30:01");
+INSERT INTO permissions VALUES("73","employees-index","web","2019-01-02 22:52:19","2019-01-02 22:52:19");
+INSERT INTO permissions VALUES("74","employees-add","web","2019-01-02 22:52:19","2019-01-02 22:52:19");
+INSERT INTO permissions VALUES("75","employees-edit","web","2019-01-02 22:52:19","2019-01-02 22:52:19");
+INSERT INTO permissions VALUES("76","employees-delete","web","2019-01-02 22:52:19","2019-01-02 22:52:19");
+INSERT INTO permissions VALUES("77","user-report","web","2019-01-16 06:48:18","2019-01-16 06:48:18");
+INSERT INTO permissions VALUES("78","stock_count","web","2019-02-17 10:32:01","2019-02-17 10:32:01");
+INSERT INTO permissions VALUES("79","adjustment","web","2019-02-17 10:32:02","2019-02-17 10:32:02");
+INSERT INTO permissions VALUES("80","sms_setting","web","2019-02-22 05:18:03","2019-02-22 05:18:03");
+INSERT INTO permissions VALUES("81","create_sms","web","2019-02-22 05:18:03","2019-02-22 05:18:03");
+INSERT INTO permissions VALUES("82","print_barcode","web","2019-03-07 05:02:19","2019-03-07 05:02:19");
+INSERT INTO permissions VALUES("83","empty_database","web","2019-03-07 05:02:19","2019-03-07 05:02:19");
+INSERT INTO permissions VALUES("84","customer_group","web","2019-03-07 05:37:15","2019-03-07 05:37:15");
+INSERT INTO permissions VALUES("85","unit","web","2019-03-07 05:37:15","2019-03-07 05:37:15");
+INSERT INTO permissions VALUES("86","tax","web","2019-03-07 05:37:15","2019-03-07 05:37:15");
+INSERT INTO permissions VALUES("87","gift_card","web","2019-03-07 06:29:38","2019-03-07 06:29:38");
+INSERT INTO permissions VALUES("88","coupon","web","2019-03-07 06:29:38","2019-03-07 06:29:38");
+INSERT INTO permissions VALUES("89","holiday","web","2019-10-19 08:57:15","2019-10-19 08:57:15");
+INSERT INTO permissions VALUES("90","warehouse-report","web","2019-10-22 06:00:23","2019-10-22 06:00:23");
+INSERT INTO permissions VALUES("91","warehouse","web","2020-02-26 06:47:32","2020-02-26 06:47:32");
+INSERT INTO permissions VALUES("92","brand","web","2020-02-26 06:59:59","2020-02-26 06:59:59");
+INSERT INTO permissions VALUES("93","billers-index","web","2020-02-26 07:11:15","2020-02-26 07:11:15");
+INSERT INTO permissions VALUES("94","billers-add","web","2020-02-26 07:11:15","2020-02-26 07:11:15");
+INSERT INTO permissions VALUES("95","billers-edit","web","2020-02-26 07:11:15","2020-02-26 07:11:15");
+INSERT INTO permissions VALUES("96","billers-delete","web","2020-02-26 07:11:15","2020-02-26 07:11:15");
+INSERT INTO permissions VALUES("97","money-transfer","web","2020-03-02 05:41:48","2020-03-02 05:41:48");
+INSERT INTO permissions VALUES("98","category","web","2020-07-13 12:13:16","2020-07-13 12:13:16");
+INSERT INTO permissions VALUES("99","delivery","web","2020-07-13 12:13:16","2020-07-13 12:13:16");
+INSERT INTO permissions VALUES("100","send_notification","web","2020-10-31 06:21:31","2020-10-31 06:21:31");
+INSERT INTO permissions VALUES("101","today_sale","web","2020-10-31 06:57:04","2020-10-31 06:57:04");
+INSERT INTO permissions VALUES("102","today_profit","web","2020-10-31 06:57:04","2020-10-31 06:57:04");
+INSERT INTO permissions VALUES("103","currency","web","2020-11-09 00:23:11","2020-11-09 00:23:11");
+INSERT INTO permissions VALUES("104","backup_database","web","2020-11-15 00:16:55","2020-11-15 00:16:55");
+INSERT INTO permissions VALUES("105","reward_point_setting","web","2021-06-27 04:34:42","2021-06-27 04:34:42");
+
+
+
+CREATE TABLE `pos_setting` (
+  `id` int(11) NOT NULL,
+  `customer_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `biller_id` int(11) NOT NULL,
+  `product_number` int(11) NOT NULL,
+  `keybord_active` tinyint(1) NOT NULL,
+  `stripe_public_key` varchar(191) DEFAULT NULL,
+  `stripe_secret_key` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  UNIQUE KEY `pos_setting_id_unique` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO pos_setting VALUES("1","11","2","1","4","0","pk_test_ITN7KOYiIsHSCQ0UMRcgaYUB","sk_test_TtQQaawhEYRwa3mU9CzttrEy","2018-09-02 03:17:04","2020-04-17 13:59:54");
+
+
+
+CREATE TABLE `product_adjustments` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `adjustment_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `variant_id` int(11) DEFAULT NULL,
+  `qty` double NOT NULL,
+  `action` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `product_batches` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `product_id` int(11) NOT NULL,
+  `batch_no` varchar(191) NOT NULL,
+  `expired_date` date NOT NULL,
+  `qty` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `product_purchases` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `purchase_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `product_batch_id` int(11) DEFAULT NULL,
+  `variant_id` int(11) DEFAULT NULL,
+  `imei_number` text DEFAULT NULL,
+  `qty` double NOT NULL,
+  `recieved` double NOT NULL,
+  `purchase_unit_id` int(11) NOT NULL,
+  `net_unit_cost` double NOT NULL,
+  `discount` double NOT NULL,
+  `tax_rate` double NOT NULL,
+  `tax` double NOT NULL,
+  `total` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=642 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO product_purchases VALUES("194","6","262","","","","7","7","1","1050","0","12","882","8232","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_purchases VALUES("195","6","260","","","","8","8","1","1050","0","12","1008","9408","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_purchases VALUES("196","6","261","","","","7","7","1","800","0","12","672","6272","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_purchases VALUES("197","6","259","","","","5","5","1","1500","0","12","900","8400","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_purchases VALUES("198","6","258","","","","10","10","1","2000","0","12","2400","22400","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_purchases VALUES("426","5","282","","","","23","23","1","10","0","12","27.6","257.6","2025-04-03 18:55:41","2025-04-03 18:55:41");
+INSERT INTO product_purchases VALUES("427","5","285","","","","15","15","1","1054.5","0","12","1898.1","17715.6","2025-04-03 18:55:41","2025-04-03 18:55:41");
+INSERT INTO product_purchases VALUES("428","7","26","","","","24","24","1","26.6","0","12","76.61","715.01","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("429","7","282","","","","93","93","1","10","0","12","111.6","1041.6","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("430","7","24","","","","5","5","1","42.75","0","12","25.65","239.4","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("431","7","23","","","","10","10","1","52.25","0","12","62.7","585.2","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("432","7","25","","","","10","10","1","190","0","12","228","2128","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("433","7","22","","","","50","50","1","27.55","0","12","165.3","1542.8","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("434","7","21","","","","20","20","1","7.6","0","12","18.24","170.24","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("435","7","20","","","","20","20","1","90.25","0","12","216.6","2021.6","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("436","7","19","","","","5","5","1","94.5","0","12","56.7","529.2","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("437","7","18","","","","5","5","1","157.5","0","12","94.5","882","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("438","7","17","","","","10","10","1","162","0","12","194.4","1814.4","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("439","7","16","","","","25","25","1","180","0","12","540","5040","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("440","7","15","","","","15","15","1","124.2","0","12","223.56","2086.56","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("441","7","14","","","","15","15","1","94.5","0","12","170.1","1587.6","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("442","7","13","","","","15","15","1","82.8","0","12","149.04","1391.04","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("443","7","11","","","","5","5","1","1387","0","12","832.2","7767.2","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("444","7","12","","","","5","5","1","1030.75","0","12","618.45","5772.2","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("445","7","10","","","","5","5","1","332.5","0","12","199.5","1862","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("446","7","9","","","","5","5","1","323","0","12","193.8","1808.8","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("447","7","8","","","","5","5","1","313.5","0","12","188.1","1755.6","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("448","7","7","","","","5","5","1","304","0","12","182.4","1702.4","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("449","7","6","","","","20","20","1","408.5","0","12","980.4","9150.4","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("450","7","5","","","","20","20","1","489.25","0","12","1174.2","10959.2","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("451","7","4","","","","10","10","1","745.75","0","12","894.9","8352.4","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("452","7","3","","","","10","10","1","959.5","0","12","1151.4","10746.4","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("453","7","2","","","","5","5","1","1719.5","0","12","1031.7","9629.2","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO product_purchases VALUES("454","8","282","","","","204","204","1","10","0","12","244.8","2284.8","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("455","8","278","","","","2","2","1","4875","0","12","1170","10920","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("456","8","279","","","","2","2","1","4150","0","12","996","9296","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("457","8","280","","","","2","2","1","2894","0","12","694.56","6482.56","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("458","8","277","","","","2","2","1","1419","0","12","340.56","3178.56","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("459","8","276","","","","2","2","1","1188","0","12","285.12","2661.12","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("460","8","275","","","","1","1","1","2820","0","12","338.4","3158.4","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("461","8","274","","","","1","1","1","2120","0","12","254.4","2374.4","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("462","8","273","","","","1","1","1","1620","0","12","194.4","1814.4","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("463","8","272","","","","1","1","1","2920","0","12","350.4","3270.4","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("464","8","271","","","","1","1","1","2190","0","12","262.8","2452.8","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("465","8","270","","","","1","1","1","1670","0","12","200.4","1870.4","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("466","8","269","","","","1","1","1","6200","0","12","744","6944","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("467","8","268","","","","1","1","1","4800","0","12","576","5376","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("468","8","267","","","","1","1","1","3575","0","12","429","4004","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("469","8","266","","","","1","1","1","2815","0","12","337.8","3152.8","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("470","8","265","","","","1","1","1","2540","0","12","304.8","2844.8","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_purchases VALUES("471","9","257","","","","1","1","1","589","0","18","106.02","695.02","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("472","9","256","","","","1","1","1","843.2","0","18","151.78","994.98","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("473","9","255","","","","1","1","1","3819.2","0","12","458.3","4277.5","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("474","9","254","","","","1","1","1","1596","0","12","191.52","1787.52","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("475","9","253","","","","1","1","1","1596","0","12","191.52","1787.52","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("476","9","252","","","","2","2","1","1300","0","12","312","2912","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("477","9","251","","","","4","4","1","1716","0","12","823.68","7687.68","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("478","9","250","","","","2","2","1","1560","0","12","374.4","3494.4","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("479","9","249","","","","2","2","1","1728","0","12","414.72","3870.72","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("480","9","246","","","","1","1","1","4860","0","12","583.2","5443.2","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("481","9","248","","","","1","1","1","1596","0","12","191.52","1787.52","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("482","9","247","","","","1","1","1","1566","0","12","187.92","1753.92","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("483","9","245","","","","1","1","1","5940","0","12","712.8","6652.8","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("484","9","244","","","","1","1","1","3240","0","12","388.8","3628.8","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_purchases VALUES("485","10","283","","","","550","550","1","10","0","18","990","6490","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("486","10","186","","","","4","4","1","573.75","0","12","275.4","2570.4","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("487","10","185","","","","6","6","1","423.75","0","12","305.1","2847.6","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("488","10","184","","","","6","6","1","333.75","0","12","240.3","2242.8","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("489","10","183","","","","6","6","1","746.25","0","12","537.3","5014.8","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("490","10","182","","","","3","3","1","1383.75","0","12","498.15","4649.4","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("491","10","181","","","","3","3","1","1083.75","0","12","390.15","3641.4","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("492","10","180","","","","3","3","1","892.5","0","12","321.3","2998.8","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("493","10","179","","","","3","3","1","633.75","0","12","228.15","2129.4","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("494","10","178","","","","2","2","1","2756.25","0","12","661.5","6174","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("495","10","177","","","","2","2","1","2171.25","0","12","521.1","4863.6","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("496","10","176","","","","2","2","1","1721.25","0","12","413.1","3855.6","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("497","10","175","","","","2","2","1","2756.25","0","12","661.5","6174","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("498","10","174","","","","2","2","1","2173.5","0","12","521.64","4868.64","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("499","10","173","","","","2","2","1","1721.25","0","12","413.1","3855.6","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("500","10","172","","","","2","2","1","2242.5","0","12","538.2","5023.2","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("501","10","171","","","","2","2","1","1758.75","0","12","422.1","3939.6","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("502","10","170","","","","2","2","1","1338.75","0","12","321.3","2998.8","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("503","10","169","","","","2","2","1","1087.5","0","12","261","2436","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("504","10","168","","","","2","2","1","2242.5","0","12","538.2","5023.2","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("505","10","167","","","","2","2","1","1758.75","0","12","422.1","3939.6","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("506","10","166","","","","2","2","1","1338.75","0","12","321.3","2998.8","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("507","10","165","","","","2","2","1","1087.5","0","12","261","2436","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO product_purchases VALUES("508","11","283","","","","935","935","1","10","0","18","1683","11033","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("509","11","142","","","","10","10","1","121.5","0","18","218.7","1433.7","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("510","11","141","","","","10","10","1","85.5","0","18","153.9","1008.9","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("511","11","140","","","","6","6","1","633.75","0","12","456.3","4258.8","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("512","11","139","","","","6","6","1","450","0","12","324","3024","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("513","11","138","","","","5","5","1","510","0","18","459","3009","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("514","11","137","","","","6","6","1","420","0","18","453.6","2973.6","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("515","11","136","","","","6","6","1","326.25","0","18","352.35","2309.88","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("516","11","135","","","","6","6","1","228.75","0","18","247.05","1619.58","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("517","11","134","","","","30","30","1","71.25","0","18","384.77","2522.4","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("518","11","133","","","","30","30","1","56.25","0","18","303.77","1991.4","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("519","11","132","","","","10","10","1","121.5","0","18","218.7","1433.7","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("520","11","131","","","","10","10","1","85.5","0","18","153.9","1008.9","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("521","11","43","","","","3","3","1","1383.75","0","12","498.15","4649.4","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("522","11","42","","","","3","3","1","1083.75","0","12","390.15","3641.4","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("523","11","40","","","","3","3","1","892.5","0","12","321.3","2998.8","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("524","11","39","","","","3","3","1","633.75","0","12","228.15","2129.4","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("525","11","130","","","","1","1","1","4038.75","0","12","484.65","4523.4","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("526","11","129","","","","1","1","1","2996.25","0","12","359.55","3355.8","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("527","11","128","","","","1","1","1","2471.25","0","12","296.55","2767.8","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("528","11","127","","","","1","1","1","2992.5","0","12","359.1","3351.6","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("529","11","126","","","","1","1","1","2542.5","0","12","305.1","2847.6","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("530","11","125","","","","1","1","1","1938.75","0","12","232.65","2171.4","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("531","11","124","","","","1","1","1","1841.25","0","12","220.95","2062.2","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("532","11","123","","","","1","1","1","1605","0","12","192.6","1797.6","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("533","11","122","","","","1","1","1","1395","0","12","167.4","1562.4","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("534","11","121","","","","1","1","1","3300","0","12","396","3696","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("535","11","120","","","","1","1","1","2700","0","12","324","3024","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("536","11","119","","","","1","1","1","2212.5","0","12","265.5","2478","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("537","11","118","","","","1","1","1","1837.5","0","12","220.5","2058","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("538","11","117","","","","2","2","1","3300","0","12","792","7392","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("539","11","116","","","","2","2","1","2700","0","12","648","6048","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("540","11","115","","","","2","2","1","2212.5","0","12","531","4956","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("541","11","114","","","","2","2","1","1837.5","0","12","441","4116","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("542","11","113","","","","2","2","1","3300","0","12","792","7392","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("543","11","111","","","","2","2","1","2700","0","12","648","6048","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("544","11","68","","","","2","2","1","2212.5","0","12","531","4956","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("545","11","65","","","","2","2","1","1837.5","0","12","441","4116","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("546","11","63","","","","1","1","1","2171.25","0","12","260.55","2431.8","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("547","11","61","","","","1","1","1","1721.25","0","12","206.55","1927.8","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("548","11","59","","","","1","1","1","1271.25","0","12","152.55","1423.8","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("549","11","57","","","","2","2","1","971.25","0","12","233.1","2175.6","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("550","11","55","","","","2","2","1","806.25","0","12","193.5","1806","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("551","11","53","","","","2","2","1","596.25","0","12","143.1","1335.6","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO product_purchases VALUES("552","12","283","","","","880","880","1","10","0","18","1584","10384","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("553","12","75","","","","12","12","1","261","0","18","563.76","3695.76","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("554","12","74","","","","12","12","1","191.25","0","18","413.11","2708.16","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("555","12","110","","","","12","12","1","221.25","0","18","477.91","3132.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("556","12","109","","","","12","12","1","183.75","0","18","396.91","2601.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("557","12","108","","","","12","12","1","123.75","0","18","267.31","1752.36","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("558","12","107","","","","6","6","1","127.5","0","18","137.7","902.7","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("559","12","106","","","","6","6","1","93.75","0","18","101.25","663.78","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("560","12","105","","","","6","6","1","73.5","0","18","79.38","520.38","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("561","12","104","","","","12","12","1","108.75","0","18","234.91","1539.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("562","12","103","","","","12","12","1","91.5","0","18","197.64","1295.64","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("563","12","102","","","","12","12","1","71.25","0","18","153.91","1008.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("564","12","101","","","","12","12","1","108.75","0","18","234.91","1539.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("565","12","100","","","","12","12","1","91.5","0","18","197.64","1295.64","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("566","12","99","","","","12","12","1","71.25","0","18","153.91","1008.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("567","12","98","","","","24","24","1","86.25","0","18","372.62","2442.72","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("568","12","97","","","","24","24","1","66","0","18","285.12","1869.12","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("569","12","96","","","","12","12","1","105","0","18","226.8","1486.8","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("570","12","95","","","","12","12","1","90","0","18","194.4","1274.4","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("571","12","94","","","","12","12","1","67.5","0","18","145.8","955.8","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("572","12","93","","","","12","12","1","101.25","0","18","218.71","1433.76","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("573","12","92","","","","12","12","1","86.25","0","18","186.31","1221.36","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("574","12","91","","","","12","12","1","66","0","18","142.56","934.56","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("575","12","90","","","","12","12","1","123.75","0","18","267.31","1752.36","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("576","12","89","","","","12","12","1","101.25","0","18","218.71","1433.76","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("577","12","88","","","","12","12","1","82.5","0","18","178.2","1168.2","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("578","12","87","","","","12","12","1","120","0","18","259.2","1699.2","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("579","12","86","","","","12","12","1","101.25","0","18","218.71","1433.76","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("580","12","85","","","","12","12","1","74.25","0","18","160.39","1051.44","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("581","12","84","","","","60","60","1","40.5","0","18","437.4","2867.4","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("582","12","83","","","","60","60","1","43.5","0","18","469.8","3079.8","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("583","12","82","","","","12","12","1","88.5","0","18","191.16","1253.16","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("584","12","81","","","","12","12","1","73.5","0","18","158.76","1040.76","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("585","12","80","","","","12","12","1","59.25","0","18","127.99","839.04","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("586","12","79","","","","6","6","1","217.5","0","18","234.9","1539.9","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("587","12","78","","","","6","6","1","146.25","0","18","157.95","1035.48","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("588","12","77","","","","6","6","1","116.25","0","18","125.55","823.08","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("589","12","76","","","","6","6","1","213.75","0","18","230.85","1513.38","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("590","12","73","","","","6","6","1","146.25","0","18","157.95","1035.48","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("591","12","71","","","","6","6","1","111","0","18","119.88","785.88","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("592","12","70","","","","12","12","1","146.25","0","18","315.91","2070.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("593","12","69","","","","12","12","1","93.75","0","18","202.51","1327.56","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("594","12","67","","","","12","12","1","78.75","0","18","170.11","1115.16","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("595","12","66","","","","12","12","1","48.75","0","18","105.31","690.36","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("596","12","64","","","","12","12","1","141.75","0","18","306.19","2007.24","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("597","12","62","","","","12","12","1","101.25","0","18","218.71","1433.76","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("598","12","60","","","","12","12","1","74.25","0","18","160.39","1051.44","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("599","12","58","","","","4","4","1","760.75","0","18","547.74","3590.76","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("600","12","56","","","","4","4","1","590.75","0","18","425.34","2788.36","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("601","12","54","","","","4","4","1","420.75","0","18","302.94","1985.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("602","12","52","","","","4","4","1","803.25","0","18","578.34","3791.36","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("603","12","51","","","","4","4","1","633.25","0","18","455.94","2988.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("604","12","50","","","","4","4","1","463.25","0","18","333.54","2186.56","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("605","12","49","","","","4","4","1","760.75","0","18","547.74","3590.76","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("606","12","48","","","","4","4","1","590.75","0","18","425.34","2788.36","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("607","12","47","","","","4","4","1","420.75","0","18","302.94","1985.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("608","12","46","","","","4","4","1","803.25","0","18","578.34","3791.36","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("609","12","45","","","","4","4","1","633.25","0","18","455.94","2988.96","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("610","12","44","","","","4","4","1","463.25","0","18","333.54","2186.56","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO product_purchases VALUES("611","12","43","","","","1","1","1","1383.75","0","12","166.05","1549.8","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("612","12","42","","","","1","1","1","1083.75","0","12","130.05","1213.8","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("613","12","40","","","","1","1","1","892.5","0","12","107.1","999.6","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("614","12","39","","","","1","1","1","633.75","0","12","76.05","709.8","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("615","12","41","","","","1","1","1","1383.75","0","12","166.05","1549.8","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("616","12","38","","","","1","1","1","1083.75","0","12","130.05","1213.8","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("617","12","37","","","","1","1","1","892.5","0","12","107.1","999.6","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("618","12","36","","","","1","1","1","633.75","0","12","76.05","709.8","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("619","12","35","","","","1","1","1","2992.5","0","12","359.1","3351.6","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("620","12","34","","","","1","1","1","2542.5","0","12","305.1","2847.6","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("621","12","33","","","","1","1","1","1938.75","0","12","232.65","2171.4","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("622","12","32","","","","1","1","1","2767.5","0","12","332.1","3099.6","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("623","12","31","","","","1","1","1","2385","0","12","286.2","2671.2","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("624","12","30","","","","1","1","1","1987.5","0","12","238.5","2226","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("625","12","29","","","","1","1","1","2767.5","0","12","332.1","3099.6","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("626","12","28","","","","1","1","1","2385","0","12","286.2","2671.2","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("627","12","27","","","","1","1","1","1987.5","0","12","238.5","2226","2025-04-05 14:30:04","2025-04-05 14:30:04");
+INSERT INTO product_purchases VALUES("628","13","299","","","","1","1","1","777.48","0","18","139.95","917.43","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("629","13","298","","","","1","1","1","673.74","0","18","121.27","795.01","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("630","13","297","","","","1","1","1","8808.78","0","12","1057.05","9865.83","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("631","13","296","","","","1","1","1","1144","0","12","137.28","1281.28","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("632","13","295","","","","3","3","1","988","0","12","355.68","3319.68","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("633","13","294","","","","3","3","1","1560","0","12","561.6","5241.6","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("634","13","293","","","","12","12","1","713","0","12","1026.72","9582.72","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("635","13","292","","","","12","12","1","620","0","12","892.8","8332.8","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("636","13","291","","","","1","1","1","2860","0","12","343.2","3203.2","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("637","13","290","","","","1","1","1","1404","0","12","168.48","1572.48","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("638","13","289","","","","2","2","1","1768","0","12","424.32","3960.32","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("639","13","288","","","","1","1","1","1872","0","12","224.64","2096.64","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("640","13","287","","","","1","1","1","8550","0","12","1026","9576","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_purchases VALUES("641","13","286","","","","1","1","1","5720","0","12","686.4","6406.4","2025-04-05 14:56:44","2025-04-05 14:56:44");
+
+
+
+CREATE TABLE `product_quotation` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `quotation_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `product_batch_id` int(11) DEFAULT NULL,
+  `variant_id` int(11) DEFAULT NULL,
+  `qty` double NOT NULL,
+  `sale_unit_id` int(11) NOT NULL,
+  `net_unit_price` double NOT NULL,
+  `discount` double NOT NULL,
+  `tax_rate` double NOT NULL,
+  `tax` double NOT NULL,
+  `total` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `product_returns` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `return_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `product_batch_id` int(11) DEFAULT NULL,
+  `variant_id` int(11) DEFAULT NULL,
+  `imei_number` text DEFAULT NULL,
+  `qty` double NOT NULL,
+  `sale_unit_id` int(11) NOT NULL,
+  `net_unit_price` double NOT NULL,
+  `discount` double NOT NULL,
+  `tax_rate` double NOT NULL,
+  `tax` double NOT NULL,
+  `total` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `product_sales` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `sale_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `product_batch_id` int(11) DEFAULT NULL,
+  `variant_id` int(11) DEFAULT NULL,
+  `imei_number` text DEFAULT NULL,
+  `qty` double NOT NULL,
+  `sale_unit_id` int(11) NOT NULL,
+  `net_unit_price` double NOT NULL,
+  `discount` double NOT NULL,
+  `tax_rate` double NOT NULL,
+  `tax` double NOT NULL,
+  `total` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `product_transfer` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `transfer_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `product_batch_id` int(11) DEFAULT NULL,
+  `variant_id` int(11) DEFAULT NULL,
+  `imei_number` text DEFAULT NULL,
+  `qty` double NOT NULL,
+  `purchase_unit_id` int(11) NOT NULL,
+  `net_unit_cost` double NOT NULL,
+  `tax_rate` double NOT NULL,
+  `tax` double NOT NULL,
+  `total` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `product_variants` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `product_id` int(11) NOT NULL,
+  `variant_id` int(11) NOT NULL,
+  `position` int(11) NOT NULL,
+  `item_code` varchar(191) NOT NULL,
+  `additional_price` double DEFAULT NULL,
+  `qty` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO product_variants VALUES("1","72","1","1","S-9999","0","0","2025-03-26 15:26:18","2025-03-26 15:26:18");
+INSERT INTO product_variants VALUES("2","72","2","2","M-9999","0","0","2025-03-26 15:26:18","2025-03-26 15:26:18");
+INSERT INTO product_variants VALUES("3","72","3","3","L-9999","10","0","2025-03-26 15:26:18","2025-03-26 15:26:18");
+
+
+
+CREATE TABLE `product_warehouse` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `product_id` varchar(191) NOT NULL,
+  `product_batch_id` int(11) DEFAULT NULL,
+  `variant_id` int(11) DEFAULT NULL,
+  `imei_number` text DEFAULT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `qty` double NOT NULL,
+  `price` double DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=214 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO product_warehouse VALUES("1","26","","","","1","24","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("2","25","","","","1","10","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("3","24","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("4","23","","","","1","10","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("5","22","","","","1","50","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("6","21","","","","1","20","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("7","20","","","","1","20","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("8","19","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("9","18","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("10","17","","","","1","10","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("11","16","","","","1","25","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("12","15","","","","1","15","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("13","14","","","","1","15","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("14","13","","","","1","15","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("15","12","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("16","11","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("17","10","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("18","9","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("19","8","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("20","7","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("21","6","","","","1","20","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("22","5","","","","1","20","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("23","4","","","","1","10","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("24","3","","","","1","10","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("25","2","","","","1","5","","2025-03-25 19:27:02","2025-04-03 19:32:18");
+INSERT INTO product_warehouse VALUES("26","75","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("27","74","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("28","110","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("29","109","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("30","108","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("31","107","","","","1","6","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("32","106","","","","1","6","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("33","105","","","","1","6","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("34","104","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("35","103","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("36","102","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("37","101","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("38","100","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("39","99","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("40","98","","","","1","24","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("41","97","","","","1","24","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("42","96","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("43","95","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("44","94","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("45","93","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("46","92","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("47","91","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("48","90","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("49","89","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("50","88","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("51","87","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("52","86","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("53","85","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("54","84","","","","1","60","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("55","83","","","","1","60","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("56","82","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("57","81","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("58","80","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("59","79","","","","1","6","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("60","78","","","","1","6","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("61","77","","","","1","6","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("62","76","","","","1","6","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("63","73","","","","1","6","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("64","71","","","","1","6","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("65","70","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("66","69","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("67","67","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("68","66","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("69","64","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("70","62","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("71","60","","","","1","12","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("72","58","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("73","56","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("74","54","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("75","52","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("76","51","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("77","50","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("78","49","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("79","48","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("80","47","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("81","46","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("82","45","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("83","44","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("84","43","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("85","42","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("86","40","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("87","39","","","","1","4","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("88","41","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("89","38","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("90","37","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("91","36","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("92","35","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("93","34","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("94","33","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("95","32","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("96","31","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("97","30","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("98","29","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("99","28","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("100","27","","","","1","1","","2025-03-31 14:47:50","2025-04-05 14:30:04");
+INSERT INTO product_warehouse VALUES("101","57","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("102","55","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("103","53","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("104","63","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("105","61","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("106","59","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("107","113","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("108","111","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("109","68","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("110","65","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("111","117","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("112","116","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("113","115","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("114","114","","","","1","2","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("115","121","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("116","120","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("117","119","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("118","118","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("119","124","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("120","123","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("121","122","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("122","127","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("123","126","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("124","125","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("125","130","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("126","129","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("127","128","","","","1","1","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("128","132","","","","1","10","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("129","131","","","","1","10","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("130","134","","","","1","30","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("131","133","","","","1","30","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("132","138","","","","1","5","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("133","137","","","","1","6","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("134","136","","","","1","6","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("135","135","","","","1","6","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("136","140","","","","1","6","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("137","139","","","","1","6","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("138","142","","","","1","10","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("139","141","","","","1","10","","2025-03-31 18:51:18","2025-04-04 19:48:52");
+INSERT INTO product_warehouse VALUES("140","186","","","","1","4","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("141","185","","","","1","6","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("142","184","","","","1","6","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("143","183","","","","1","6","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("144","182","","","","1","3","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("145","181","","","","1","3","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("146","180","","","","1","3","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("147","179","","","","1","3","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("148","178","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("149","177","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("150","176","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("151","175","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("152","174","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("153","173","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("154","172","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("155","171","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("156","170","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("157","169","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("158","168","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("159","167","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("160","166","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("161","165","","","","1","2","","2025-03-31 19:01:29","2025-04-04 19:37:33");
+INSERT INTO product_warehouse VALUES("162","282","","","","1","320","","2025-04-01 17:12:57","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("163","285","","","","1","15","","2025-04-01 18:22:14","2025-04-03 18:55:41");
+INSERT INTO product_warehouse VALUES("164","262","","","","1","7","","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_warehouse VALUES("165","260","","","","1","8","","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_warehouse VALUES("166","261","","","","1","7","","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_warehouse VALUES("167","259","","","","1","5","","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_warehouse VALUES("168","258","","","","1","10","","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO product_warehouse VALUES("169","283","","","","1","2365","","2025-04-03 18:20:39","2025-04-05 14:30:03");
+INSERT INTO product_warehouse VALUES("170","278","","","","1","2","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("171","279","","","","1","2","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("172","280","","","","1","2","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("173","277","","","","1","2","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("174","276","","","","1","2","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("175","275","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("176","274","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("177","273","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("178","272","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("179","271","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("180","270","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("181","269","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("182","268","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("183","267","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("184","266","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("185","265","","","","1","1","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO product_warehouse VALUES("186","257","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("187","256","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("188","255","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("189","254","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("190","253","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("191","252","","","","1","2","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("192","251","","","","1","4","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("193","250","","","","1","2","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("194","249","","","","1","2","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("195","246","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("196","248","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("197","247","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("198","245","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("199","244","","","","1","1","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO product_warehouse VALUES("200","299","","","","1","1","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("201","298","","","","1","1","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("202","297","","","","1","1","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("203","296","","","","1","1","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("204","295","","","","1","3","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("205","294","","","","1","3","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("206","293","","","","1","12","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("207","292","","","","1","12","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("208","291","","","","1","1","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("209","290","","","","1","1","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("210","289","","","","1","2","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("211","288","","","","1","1","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("212","287","","","","1","1","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+INSERT INTO product_warehouse VALUES("213","286","","","","1","1","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+
+
+
+CREATE TABLE `products` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `code` varchar(191) NOT NULL,
+  `type` varchar(191) NOT NULL,
+  `barcode_symbology` varchar(191) NOT NULL,
+  `brand_id` int(11) DEFAULT NULL,
+  `category_id` int(11) NOT NULL,
+  `unit_id` int(11) NOT NULL,
+  `purchase_unit_id` int(11) NOT NULL,
+  `sale_unit_id` int(11) NOT NULL,
+  `cost` varchar(191) NOT NULL,
+  `price` varchar(191) NOT NULL,
+  `qty` double DEFAULT NULL,
+  `alert_quantity` double DEFAULT NULL,
+  `promotion` tinyint(4) DEFAULT NULL,
+  `promotion_price` varchar(191) DEFAULT NULL,
+  `starting_date` varchar(200) DEFAULT NULL,
+  `last_date` date DEFAULT NULL,
+  `tax_id` int(11) DEFAULT NULL,
+  `tax_method` int(11) DEFAULT NULL,
+  `image` longtext DEFAULT NULL,
+  `file` varchar(191) DEFAULT NULL,
+  `is_variant` tinyint(1) DEFAULT NULL,
+  `is_batch` tinyint(1) DEFAULT NULL,
+  `is_diffPrice` tinyint(1) DEFAULT NULL,
+  `is_imei` tinyint(1) DEFAULT NULL,
+  `featured` tinyint(4) DEFAULT NULL,
+  `product_list` varchar(191) DEFAULT NULL,
+  `variant_list` varchar(191) DEFAULT NULL,
+  `qty_list` varchar(191) DEFAULT NULL,
+  `price_list` varchar(191) DEFAULT NULL,
+  `product_details` text DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=303 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO products VALUES("1","586A","2000052102255861","standard","UPCE","5","2","1","1","1","2125","4250","0","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","0","2025-03-24 18:11:46","2025-03-25 17:16:27");
+INSERT INTO products VALUES("2","CB03O K/W DESTROYER GOLDEN PU POLISH","100302250002","standard","EAN13","3","1","1","1","1","1925.84","4499","5","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-25 17:32:45","2025-04-03 19:32:18");
+INSERT INTO products VALUES("3","CB03T K/W BULLET SCOOP","100302250003","standard","EAN13","3","1","1","1","1","1074.64","2499","10","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-25 17:38:57","2025-04-03 19:32:18");
+INSERT INTO products VALUES("4","CB12EA K/W COBRA SCOOP","100302250004","standard","EAN13","3","1","1","1","1","835.24","1495","10","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-25 17:42:41","2025-04-03 19:32:18");
+INSERT INTO products VALUES("5","CB07F H/W DB SUPER VK-18XL","100302250005","standard","EAN13","3","1","1","1","1","547.96","998","20","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-25 17:44:52","2025-04-03 19:32:18");
+INSERT INTO products VALUES("6","CB18 H/W SUPER PRACTICE AA","100302250006","standard","EAN13","3","1","1","1","1","457.52","898","20","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-25 17:46:21","2025-04-03 19:32:18");
+INSERT INTO products VALUES("7","CBS-8A H/W C/BAT SUPER NX-250 NO.2","100302250007","standard","EAN13","3","1","1","1","1","340.48","600","5","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 17:49:17","2025-04-03 19:32:18");
+INSERT INTO products VALUES("8","CBS-8A H/W C/BAT SUPER NX-250 NO.3","100302250008","standard","EAN13","3","1","1","1","1","351.12","650","5","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 17:50:37","2025-04-03 19:32:18");
+INSERT INTO products VALUES("9","CBS-8A H/W C/BAT SUPER NX-250 NO.4","100302250009","standard","EAN13","3","1","1","1","1","361.76","700","5","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 17:52:15","2025-04-03 19:32:18");
+INSERT INTO products VALUES("10","CBS-8A H/W C/BAT SUPER NX-250 NO.5","100302250010","standard","EAN13","3","1","1","1","1","372.4","750","5","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:01:28","2025-04-03 19:32:18");
+INSERT INTO products VALUES("11","CB01C K/W C/BAT MAX POWER W.F.COVER","100302250011","standard","EAN13","3","1","1","1","1","1553.44","3000","5","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:08:55","2025-04-03 19:32:18");
+INSERT INTO products VALUES("12","CB04 K/W C/BAT CT-100 W.F.COVER","100302250012","standard","EAN13","3","1","1","1","1","1154.44","2500","5","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:23:26","2025-04-03 19:32:18");
+INSERT INTO products VALUES("13","PCB01 C/BAT PLASTIC NO.1","100302250013","standard","EAN13","3","1","1","1","1","92.736","150","15","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:25:06","2025-04-03 19:32:18");
+INSERT INTO products VALUES("14","PCB01 C/BAT PLASTIC NO.3","100302250014","standard","EAN13","3","1","1","1","1","105.84","200","15","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:26:35","2025-04-03 19:32:18");
+INSERT INTO products VALUES("15","PCB01 C/BAT PLASTIC NO.5","100302250015","standard","EAN13","3","1","1","1","1","139.104","250","15","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:28:29","2025-04-03 19:32:18");
+INSERT INTO products VALUES("16","PCB01 C/BAT D/B PLASTIC BLACK NO.8","100302250016","standard","EAN13","3","1","1","1","1","201.6","400","25","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:32:03","2025-04-03 19:32:18");
+INSERT INTO products VALUES("17","6 PCB01 C/BAT D/B PLASTIC BLACK NO.8","100302250017","standard","EAN13","3","1","1","1","1","181.44","400","10","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:33:10","2025-04-03 19:32:18");
+INSERT INTO products VALUES("18","7 PCS01 PLASTIC CRICKET STUMP SET","500302250018","standard","EAN13","3","5","1","1","1","176.4","300","5","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-25 18:36:00","2025-04-03 19:32:18");
+INSERT INTO products VALUES("19","PCS02 PLASTIC CRICKET STUMP SET JR.","500302250019","standard","EAN13","3","5","1","1","1","105.84","200","5","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:36:54","2025-04-03 19:32:18");
+INSERT INTO products VALUES("20","CS03 C/STUMP SOLDIER S/W","500302250020","standard","EAN13","3","5","1","1","1","101.08","150","20","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:39:28","2025-04-03 19:32:18");
+INSERT INTO products VALUES("21","WB02 W/BAILS NATURAL POLISH","600302250021","standard","EAN13","3","6","1","1","1","8.512","25","20","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:40:44","2025-04-03 19:32:18");
+INSERT INTO products VALUES("22","IG04 I/GLOVES NX-100","400302250022","standard","EAN13","3","4","1","1","1","30.856","50","50","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:41:47","2025-04-03 19:32:18");
+INSERT INTO products VALUES("23","AG06 A/GUARD ARMOUR","700302250023","standard","EAN13","3","7","1","1","1","58.52","150","10","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:44:30","2025-04-03 19:32:18");
+INSERT INTO products VALUES("24","AG08 A/GUARD WOMEN FENDER","700302250024","standard","EAN13","3","7","1","1","1","47.88","100","5","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:45:23","2025-04-03 19:32:18");
+INSERT INTO products VALUES("25","BG06 B/GLOVES PRACTICE","400302250025","standard","EAN13","3","4","1","1","1","212.8","300","10","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:46:32","2025-04-03 19:32:18");
+INSERT INTO products VALUES("26","TB TENIS BALL LIGHT","900302250026","standard","EAN13","3","9","1","1","1","29.792","60","24","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-25 18:47:54","2025-04-03 19:32:18");
+INSERT INTO products VALUES("27","TROPHY-GOLD-GT-109-A","200402250027","standard","EAN13","4","2","1","1","1","2226","4000","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 11:54:14","2025-04-05 14:30:04");
+INSERT INTO products VALUES("28","TROPHY-GOLD-GT-109-B","200402250028","standard","EAN13","4","2","1","1","1","2671.2","4800","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 11:58:44","2025-04-05 14:30:04");
+INSERT INTO products VALUES("29","TROPHY-GOLD-GT-109-C","200402250029","standard","EAN13","4","2","1","1","1","3099.6","5600","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 11:59:56","2025-04-05 14:30:04");
+INSERT INTO products VALUES("30","TROPHY-SILVER-GT-110-A","200402250030","standard","EAN13","4","2","1","1","1","2226","4000","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 12:08:10","2025-04-05 14:30:04");
+INSERT INTO products VALUES("31","TROPHY-SILVER-GT-110-B","200402250031","standard","EAN13","4","2","1","1","1","2671.2","4800","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 12:17:38","2025-04-05 14:30:04");
+INSERT INTO products VALUES("32","TROPHY-SILVER-GT-110-C","200402250032","standard","EAN13","4","2","1","1","1","3099.6","5550","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 12:19:53","2025-04-05 14:30:04");
+INSERT INTO products VALUES("33","TROPHY-SILVER-384-A","200402250033","standard","EAN13","4","2","1","1","1","2171.4","3900","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 12:29:06","2025-04-05 14:30:04");
+INSERT INTO products VALUES("34","TROPHY-SILVER-384-B","200402250034","standard","EAN13","4","2","1","1","1","2847.6","5100","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 12:36:12","2025-04-05 14:30:04");
+INSERT INTO products VALUES("35","TROPHY-SILVER-384-C","200402250035","standard","EAN13","4","2","1","1","1","3351.6","6000","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 12:37:37","2025-04-05 14:30:04");
+INSERT INTO products VALUES("36","TROPHY-GOLD-532-A","200402250036","standard","EAN13","4","2","1","1","1","709.8","1300","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 13:02:15","2025-04-05 14:30:04");
+INSERT INTO products VALUES("37","TROPHY-GOLD-532-B","200402250037","standard","EAN13","4","2","1","1","1","999.6","1800","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 13:49:05","2025-04-05 14:30:04");
+INSERT INTO products VALUES("38","TROPHY-GOLD-532-C","200402250038","standard","EAN13","4","2","1","1","1","1213.8","2200","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 14:32:23","2025-04-05 14:30:04");
+INSERT INTO products VALUES("39","TROPHY-GOLD/SILVER-538-A","200402250039","standard","EAN13","4","2","1","1","1","709.8","1300","4","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 14:42:05","2025-04-05 14:30:04");
+INSERT INTO products VALUES("40","TROPHY-GOLD/SILVER-538-B","200402250040","standard","EAN13","4","2","1","1","1","999.6","1800","4","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 14:43:29","2025-04-05 14:30:04");
+INSERT INTO products VALUES("41","TROPHY-GOLD-532-D","200402250041","standard","EAN13","4","2","1","1","1","1549.8","2800","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 14:43:31","2025-04-05 14:30:04");
+INSERT INTO products VALUES("42","TROPHY-GOLD/SILVER-538-C","200402250042","standard","EAN13","4","2","1","1","1","1213.8","2200","4","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 14:44:37","2025-04-05 14:30:04");
+INSERT INTO products VALUES("43","TROPHY-GOLD/SILVER-538-D","200402250043","standard","EAN13","4","2","1","1","1","1549.8","2800","4","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 14:45:21","2025-04-05 14:30:03");
+INSERT INTO products VALUES("44","PLATE-GOLD-WITH-VELVET-BOX-3824-8&amp;amp;quot;-A","200402250044","standard","EAN13","4","2","1","1","1","546.64","950","4","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 14:46:11","2025-04-05 14:30:03");
+INSERT INTO products VALUES("45","PLATE-GOLD-WITH-VELVET-BOX-3824-10&quot;-B","200402250045","standard","EAN13","4","2","1","1","1","747.24","1300","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 14:47:14","2025-04-05 14:30:03");
+INSERT INTO products VALUES("46","PLATE-GOLD-WITH-VELVET-BOX-3824-12&quot;-C","200402250046","standard","EAN13","4","2","1","1","1","947.84","1650","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 14:50:10","2025-04-05 14:30:03");
+INSERT INTO products VALUES("47","PLATE-SILVER-WITH-VELVET-BOX-3825-8&quot;-A","200402250047","standard","EAN13","4","2","1","1","1","496.49","850","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 14:51:10","2025-04-05 14:30:03");
+INSERT INTO products VALUES("48","PLATE-SILVER-WITH-VELVET-BOX-3825-10&quot;-B","200402250048","standard","EAN13","4","2","1","1","1","697.09","1200","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 14:53:00","2025-04-05 14:30:03");
+INSERT INTO products VALUES("49","PLATE-SILVER-WITH-VELVET-BOX-3825-12&quot;-C","200402250049","standard","EAN13","4","2","1","1","1","897.69","1550","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 14:53:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("50","PLATE-GOLD-WITH-VELVET-BOX-3826-8&quot;-A","200402250050","standard","EAN13","4","2","1","1","1","546.64","950","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 14:56:35","2025-04-05 14:30:03");
+INSERT INTO products VALUES("51","PLATE-GOLD-WITH-VELVET-BOX-3826-10&quot;-B","200402250051","standard","EAN13","4","2","1","1","1","747.24","1300","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:01:04","2025-04-05 14:30:03");
+INSERT INTO products VALUES("52","PLATE-GOLD-WITH-VELVET-BOX-3826-12&quot;-C","200402250052","standard","EAN13","4","2","1","1","1","947.84","1650","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:17:05","2025-04-05 14:30:03");
+INSERT INTO products VALUES("53","GOLD TROPHY MCG 209. A","200402250053","standard","EAN13","4","2","1","1","1","667.8","1200","2","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:17:40","2025-04-04 19:48:52");
+INSERT INTO products VALUES("54","PLATE-GOLD-WITH-VELVET-BOX-3827-8&quot;-A","200402250054","standard","EAN13","4","2","1","1","1","496.49","850","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:18:11","2025-04-05 14:30:03");
+INSERT INTO products VALUES("55","GOLD TROPHY MCG 209. B","200402250055","standard","EAN13","4","2","1","1","1","903","1650","2","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:18:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("56","PLATE-GOLD-WITH-VELVET-BOX-3827-10&quot;-B","200402250056","standard","EAN13","4","2","1","1","1","697.09","1200","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:18:51","2025-04-05 14:30:03");
+INSERT INTO products VALUES("57","GOLD TROPHY MCG 209. C","200402250057","standard","EAN13","4","2","1","1","1","1087.8","1950","2","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:19:33","2025-04-04 19:48:52");
+INSERT INTO products VALUES("58","PLATE-GOLD-WITH-VELVET-BOX-3827-12&quot;-C","200402250058","standard","EAN13","4","2","1","1","1","897.69","1650","4","1","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:20:10","2025-04-05 14:30:03");
+INSERT INTO products VALUES("59","TROPHY 262. A GOLD","200402250059","standard","EAN13","4","2","1","1","1","1423.8","2550","1","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:20:31","2025-04-04 19:48:52");
+INSERT INTO products VALUES("60","TROPHY 6117. A GOLD","200402250060","standard","EAN13","4","2","1","1","1","87.62","150","12","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:21:03","2025-04-05 14:30:03");
+INSERT INTO products VALUES("61","TROPHY 262. B GOLD","200402250061","standard","EAN13","4","2","1","1","1","1927.8","3450","1","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:21:18","2025-04-04 19:48:52");
+INSERT INTO products VALUES("62","TROPHY 6117. B GOLD","200402250062","standard","EAN13","4","2","1","1","1","119.48","210","12","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:21:49","2025-04-05 14:30:03");
+INSERT INTO products VALUES("63","TROPHY 262. C GOLD","200402250063","standard","EAN13","4","2","1","1","1","2431.8","4350","1","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:22:15","2025-04-04 19:48:52");
+INSERT INTO products VALUES("64","TROPHY 6117. C GOLD","200402250064","standard","EAN13","4","2","1","1","1","167.27","300","12","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:22:35","2025-04-05 14:30:03");
+INSERT INTO products VALUES("65","TROPHY 310. A","200402250065","standard","EAN13","4","2","1","1","1","2058","3700","2","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:22:57","2025-04-04 19:48:52");
+INSERT INTO products VALUES("66","TROPHY 6123. A GOLD","200402250066","standard","EAN13","4","2","1","1","1","57.53","100","12","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:23:15","2025-04-05 14:30:03");
+INSERT INTO products VALUES("67","TROPHY 6123. B GOLD","200402250067","standard","EAN13","4","2","1","1","1","92.93","160","12","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:24:08","2025-04-05 14:30:03");
+INSERT INTO products VALUES("68","TROPHY 310. B","200402250068","standard","EAN13","4","2","1","1","1","2478","4450","2","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:24:18","2025-04-04 19:48:52");
+INSERT INTO products VALUES("69","TROPHY 6123. C GOLD","200402250069","standard","EAN13","4","2","1","1","1","110.63","200","12","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:24:48","2025-04-05 14:30:03");
+INSERT INTO products VALUES("70","TROPHY 6123. D GOLD","200402250070","standard","EAN13","4","2","1","1","1","172.58","300","12","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:25:28","2025-04-05 14:30:03");
+INSERT INTO products VALUES("71","TROPHY 6132. B   GOLD","200402250071","standard","EAN13","4","2","1","1","1","130.98","230","6","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:26:07","2025-04-05 14:30:03");
+INSERT INTO products VALUES("72","1901A","20113003250072","standard","UPCE","11","2","1","1","1","1000","2000","0","","","","","","1","1","zummXD2dvAtI.png","","1","","","","","","","","","this is test product with variant","0","2025-03-26 15:26:18","2025-03-26 15:26:44");
+INSERT INTO products VALUES("73","TROPHY 6132. C GOLD","200402250073","standard","EAN13","4","2","1","1","1","172.58","300","6","1","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:26:59","2025-04-05 14:30:03");
+INSERT INTO products VALUES("74","WINDOW-TROPHY-7311-A","200402250074","standard","EAN13","4","2","1","1","1","225.68","400","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:31:28","2025-04-05 14:30:03");
+INSERT INTO products VALUES("75","WINDOW-TROPHY-7311-B","200402250075","standard","EAN13","4","2","1","1","1","307.98","550","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:31:30","2025-04-05 14:30:03");
+INSERT INTO products VALUES("76","TROPHY 6132. D GOLD","200402250076","standard","EAN13","4","2","1","1","1","252.23","440","6","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("77","TROPHY 6133. B GOLD","200402250077","standard","EAN13","4","2","1","1","1","137.18","240","6","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("78","TROPHY 6133. C GOLD","200402250078","standard","EAN13","4","2","1","1","1","172.58","300","6","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("79","TROPHY 6133. D GOLD","200402250079","standard","EAN13","4","2","1","1","1","256.65","440","6","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("80","TROPHY 6215. A","200402250080","standard","EAN13","4","2","1","1","1","69.92","120","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("81","TROPHY 6215. B","200402250081","standard","EAN13","4","2","1","1","1","86.73","150","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("82","TROPHY 6215. C","200402250082","standard","EAN13","4","2","1","1","1","104.43","180","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("83","GOLD 6218. A","200402250083","standard","EAN13","4","2","1","1","1","51.33","90","60","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("84","TROPHY 6220. A","200402250084","standard","EAN13","4","2","1","1","1","47.79","90","60","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("85","TROPHY 6225. A","200402250085","standard","EAN13","4","2","1","1","1","87.62","150","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("86","TROPHY 6225. B","200402250086","standard","EAN13","4","2","1","1","1","119.48","200","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("87","TROPHY 6225. C","200402250087","standard","EAN13","4","2","1","1","1","141.6","250","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("88","TROPHY-GOLD-6326-A","200402250088","standard","EAN13","4","2","1","1","1","97.35","170","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("89","TROPHY-GOLD-6326-B","200402250089","standard","EAN13","4","2","1","1","1","119.48","210","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("90","TROPHY-GOLD-6326-C","200402250090","standard","EAN13","4","2","1","1","1","146.03","250","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("91","TROPHY-GOLD-6327-A","200402250091","standard","EAN13","4","2","1","1","1","77.88","150","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("92","TROPHY-GOLD-6327-B","200402250092","standard","EAN13","4","2","1","1","1","101.78","180","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("93","TROPHY-GOLD-6327-C","200402250093","standard","EAN13","4","2","1","1","1","119.48","210","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("94","TROPHY-GOLD-6328-A","200402250094","standard","EAN13","4","2","1","1","1","79.65","150","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("95","TROPHY-GOLD-6328-B","200402250095","standard","EAN13","4","2","1","1","1","106.2","180","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("96","TROPHY-GOLD-6328-C","200402250096","standard","EAN13","4","2","1","1","1","123.9","210","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("97","TROPHY-GOLD-6334-A","200402250097","standard","EAN13","4","2","1","1","1","77.88","140","24","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("98","TROPHY-GOLD-6334-B","200402250098","standard","EAN13","4","2","1","1","1","101.78","180","24","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("99","TROPHY-GOLD-6354-A","200402250099","standard","EAN13","4","2","1","1","1","84.08","150","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("100","TROPHY-GOLD-6354-B","200402250100","standard","EAN13","4","2","1","1","1","107.97","200","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("101","TROPHY-GOLD-6354-C","200402250101","standard","EAN13","4","2","1","1","1","128.33","250","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("102","TROPHY-GOLD-6357-A","200402250102","standard","EAN13","4","2","1","1","1","84.08","150","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("103","TROPHY-GOLD-6357-B","200402250103","standard","EAN13","4","2","1","1","1","107.97","200","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("104","TROPHY-GOLD-6357-C","200402250104","standard","EAN13","4","2","1","1","1","128.33","250","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("105","TROPHY-GOLD-6360-A","200402250105","standard","EAN13","4","2","1","1","1","86.73","150","6","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("106","TROPHY-GOLD-6360-B","200402250106","standard","EAN13","4","2","1","1","1","110.63","200","6","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("107","TROPHY-GOLD-6360-C","200402250107","standard","EAN13","4","2","1","1","1","150.45","250","6","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("108","WINDOW-TROPHY-7305-A","200402250108","standard","EAN13","4","2","1","1","1","146.03","250","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("109","WINDOW-TROPHY-7305-B","200402250109","standard","EAN13","4","2","1","1","1","216.83","400","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("110","WINDOW-TROPHY-7305-C","200402250110","standard","EAN13","4","2","1","1","1","261.08","450","12","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 15:38:53","2025-04-05 14:30:03");
+INSERT INTO products VALUES("111","TROPHY 310. C","200402250111","standard","EAN13","4","2","1","1","1","3024","5400","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 15:54:51","2025-04-04 19:48:52");
+INSERT INTO products VALUES("112","TROPHY 11111. D GOLD","200402250112","standard","EAN13","4","2","1","1","1","239.4","450","0","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 16:44:30","2025-04-03 18:46:32");
+INSERT INTO products VALUES("113","TROPHY 310. D","200402250113","standard","EAN13","4","2","1","1","1","3696","6600","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("114","TROPHY 311. A","200402250114","standard","EAN13","4","2","1","1","1","2058","3700","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("115","TROPHY 311. B","200402250115","standard","EAN13","4","2","1","1","1","2478","4450","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("116","TROPHY 311. C","200402250116","standard","EAN13","4","2","1","1","1","3024","5400","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("117","TROPHY 311. D","200402250117","standard","EAN13","4","2","1","1","1","3696","6600","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("118","TROPHY-GOLD/SILVER-313-A","200402250118","standard","EAN13","4","2","1","1","1","2058","3700","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("119","TROPHY-GOLD/SILVER-313-B","200402250119","standard","EAN13","4","2","1","1","1","2478","4450","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("120","TROPHY-GOLD/SILVER-313-C","200402250120","standard","EAN13","4","2","1","1","1","3024","5400","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("121","TROPHY-GOLD/SILVER-313-D","200402250121","standard","EAN13","4","2","1","1","1","3696","6600","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("122","TROPHY 353. A","200402250122","standard","EAN13","4","2","1","1","1","1562.4","2800","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("123","TROPHY 353. B","200402250123","standard","EAN13","4","2","1","1","1","1797.6","3250","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("124","TROPHY 353. C","200402250124","standard","EAN13","4","2","1","1","1","2062.2","3700","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("125","TROPHY-GOLD-383-A","200402250125","standard","EAN13","4","2","1","1","1","2171.4","3900","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("126","TROPHY-GOLD-383-B","200402250126","standard","EAN13","4","2","1","1","1","2847.6","5100","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("127","TROPHY-GOLD-383-C","200402250127","standard","EAN13","4","2","1","1","1","3351.6","6000","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("128","TROPHY-GOLD/SILVER-527-A","200402250128","standard","EAN13","4","2","1","1","1","2767.8","4950","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("129","TROPHY-GOLD/SILVER-527-B","200402250129","standard","EAN13","4","2","1","1","1","3355.8","6000","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("130","TROPHY-GOLD/SILVER-527-C","200402250130","standard","EAN13","4","2","1","1","1","4523.4","8100","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("131","Trophy 5527. A","200402250131","standard","EAN13","4","2","1","1","1","100.89","200","10","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("132","Trophy 5527. B","200402250132","standard","EAN13","4","2","1","1","1","143.37","250","10","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("133","TROPHY 6127. A GOLD","200402250133","standard","EAN13","4","2","1","1","1","66.38","120","30","","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("134","TROPHY 6127. B GOLD","200402250134","standard","EAN13","4","2","1","1","1","84.08","150","30","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("135","TROPHY 5573. A","200402250135","standard","EAN13","4","2","1","1","1","269.93","500","6","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("136","TROPHY 5573. B","200402250136","standard","EAN13","4","2","1","1","1","384.98","700","6","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("137","TROPHY 5573. C","200402250137","standard","EAN13","4","2","1","1","1","495.6","850","6","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("138","TROPHY 5573. D","200402250138","standard","EAN13","4","2","1","1","1","601.8","1050","5","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("139","TROPHY-GOLD-2154-A","200402250139","standard","EAN13","4","2","1","1","1","504","900","6","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("140","TROPHY-GOLD-2154-B","200402250140","standard","EAN13","4","2","1","1","1","709.8","1300","6","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("141","TROPHY-GOLD-2168-A","200402250141","standard","EAN13","4","2","1","1","1","100.89","200","10","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("142","TROPHY-GOLD-2168-B","200402250142","standard","EAN13","4","2","1","1","1","143.37","250","10","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 16:49:32","2025-04-04 19:48:52");
+INSERT INTO products VALUES("143","TROPHY-GOLD-SILVER-503-A","200402250143","standard","UPCE","4","2","1","1","1","1087.5","2200","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:33");
+INSERT INTO products VALUES("144","TROPHY-GOLD-SILVER-503-B","200402260144","standard","UPCE","4","2","1","1","1","1338.75","2700","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:33");
+INSERT INTO products VALUES("145","TROPHY-GOLD-SILVER-503-C","200402270145","standard","UPCE","4","2","1","1","1","1758.75","3550","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:33");
+INSERT INTO products VALUES("146","TROPHY-GOLD-SILVER-503-D","200402280146","standard","UPCE","4","2","1","1","1","2242.5","4500","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:33");
+INSERT INTO products VALUES("147","TROPHY-ROSE-GOLD-SILVER-504-A","200402290147","standard","UPCE","4","2","1","1","1","1087.5","2200","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:22");
+INSERT INTO products VALUES("148","TROPHY-ROSE-GOLD-SILVER-504-B","200402300148","standard","UPCE","4","2","1","1","1","1338.75","2700","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:22");
+INSERT INTO products VALUES("149","TROPHY-ROSE-GOLD-SILVER-504-C","200402310149","standard","UPCE","4","2","1","1","1","1758.75","3550","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:22");
+INSERT INTO products VALUES("150","TROPHY-ROSE-GOLD-SILVER-504-D","200402320150","standard","UPCE","4","2","1","1","1","2242.5","4500","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:22");
+INSERT INTO products VALUES("151","TROPHY-GOLD-510-A","200402330151","standard","UPCE","4","2","1","1","1","1721.25","3450","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:47");
+INSERT INTO products VALUES("152","TROPHY-GOLD-510-B","200402340152","standard","UPCE","4","2","1","1","1","2173.5","4350","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:47");
+INSERT INTO products VALUES("153","TROPHY-GOLD-510-C","200402350153","standard","UPCE","4","2","1","1","1","2756.25","5550","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:47");
+INSERT INTO products VALUES("154","TROPHY-GOLD-SILVER-512-A","200402360154","standard","UPCE","4","2","1","1","1","1721.25","3450","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:54");
+INSERT INTO products VALUES("155","TROPHY-GOLD-SILVER-512-B","200402370155","standard","UPCE","4","2","1","1","1","2171.25","4350","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:54");
+INSERT INTO products VALUES("156","TROPHY-GOLD-SILVER-512-C","200402380156","standard","UPCE","4","2","1","1","1","2756.25","5550","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:54");
+INSERT INTO products VALUES("157","TROPHY-ROSE/GOLD-SILVER-544-A","200402390157","standard","UPCE","4","2","1","1","1","633.75","1300","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:06:11");
+INSERT INTO products VALUES("158","TROPHY-ROSE/GOLD-SILVER-544-B","200402400158","standard","UPCE","4","2","1","1","1","892.5","1800","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:06:11");
+INSERT INTO products VALUES("159","TROPHY-ROSE/GOLD-SILVER-544-C","200402410159","standard","UPCE","4","2","1","1","1","1083.75","2200","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:06:11");
+INSERT INTO products VALUES("160","TROPHY-ROSE/GOLD-SILVER-544-D","200402420160","standard","UPCE","4","2","1","1","1","1383.75","2800","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:06:11");
+INSERT INTO products VALUES("161","TROPHY-GOLD-2154-C","200402430161","standard","UPCE","4","2","1","1","1","746.25","1500","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:06:35");
+INSERT INTO products VALUES("162","TROPHY 5081 A","200402440162","standard","UPCE","4","2","1","1","1","333.75","700","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:05:01");
+INSERT INTO products VALUES("163","TROPHY 5081 B","200402450163","standard","UPCE","4","2","1","1","1","423.75","850","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:04:39");
+INSERT INTO products VALUES("164","TROPHY 5081 C","200402460164","standard","UPCE","4","2","1","1","1","573.75","1150","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-26 17:01:32","2025-03-26 17:04:39");
+INSERT INTO products VALUES("165","TROPHY-GOLD-SILVER-503-A","200402250165","standard","EAN13","4","2","1","1","1","1218","2200","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("166","TROPHY-GOLD-SILVER-503-B","200402250166","standard","EAN13","4","2","1","1","1","1499.4","2700","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("167","TROPHY-GOLD-SILVER-503-C","200402250167","standard","EAN13","4","2","1","1","1","1969.8","3550","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("168","TROPHY-GOLD-SILVER-503-D","200402250168","standard","EAN13","4","2","1","1","1","2511.6","4500","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("169","TROPHY-ROSE-GOLD-SILVER-504-A","200402250169","standard","EAN13","4","2","1","1","1","1218","2200","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("170","TROPHY-ROSE-GOLD-SILVER-504-B","200402250170","standard","EAN13","4","2","1","1","1","1499.4","2700","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("171","TROPHY-ROSE-GOLD-SILVER-504-C","200402250171","standard","EAN13","4","2","1","1","1","1969.8","3550","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("172","TROPHY-ROSE-GOLD-SILVER-504-D","200402250172","standard","EAN13","4","2","1","1","1","2511.6","4500","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("173","TROPHY-GOLD-510-A","200402250173","standard","EAN13","4","2","1","1","1","1927.8","3450","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("174","TROPHY-GOLD-510-B","200402250174","standard","EAN13","4","2","1","1","1","2434.32","4350","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("175","TROPHY-GOLD-510-C","200402250175","standard","EAN13","4","2","1","1","1","3087","5550","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("176","TROPHY-GOLD-SILVER-512-A","200402250176","standard","EAN13","4","2","1","1","1","1927.8","3450","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("177","TROPHY-GOLD-SILVER-512-B","200402250177","standard","EAN13","4","2","1","1","1","2431.8","4350","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("178","TROPHY-GOLD-SILVER-512-C","200402250178","standard","EAN13","4","2","1","1","1","3087","5550","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("179","TROPHY-ROSE/GOLD-SILVER-544-A","200402250179","standard","EAN13","4","2","1","1","1","709.8","1300","3","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("180","TROPHY-ROSE/GOLD-SILVER-544-B","200402250180","standard","EAN13","4","2","1","1","1","999.6","1800","3","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("181","TROPHY-ROSE/GOLD-SILVER-544-C","200402250181","standard","EAN13","4","2","1","1","1","1213.8","2200","3","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("182","TROPHY-ROSE/GOLD-SILVER-544-D","200402250182","standard","EAN13","4","2","1","1","1","1549.8","2800","3","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("183","TROPHY-GOLD-2154-C","200402250183","standard","EAN13","4","2","1","1","1","835.8","1500","6","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("184","TROPHY 5081 A","200402250184","standard","EAN13","4","2","1","1","1","373.8","700","6","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("185","TROPHY 5081 B","200402250185","standard","EAN13","4","2","1","1","1","474.6","850","6","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("186","TROPHY 5081 C","200402250186","standard","EAN13","4","2","1","1","1","642.6","1150","4","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:08:12","2025-04-04 19:37:33");
+INSERT INTO products VALUES("187","3005 A TROPHY","200502250187","standard","EAN13","5","2","1","1","1","2520","4500","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("188","3005 B TROPHY","200502250188","standard","EAN13","5","2","1","1","1","3360","6000","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("189","3005 C TROPHY","200502250189","standard","EAN13","5","2","1","1","1","4410.56","7900","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("190","924   4&amp;quot; GOLD CUP","200502250190","standard","EAN13","5","2","1","1","1","67.2","100","0","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("191","IC CUP","200502250191","standard","EAN13","5","2","1","1","1","952","1700","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("192","3043 A TROPHY","200502250192","standard","EAN13","5","2","1","1","1","1512","2700","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("193","3043 B TROPHY","200502250193","standard","EAN13","5","2","1","1","1","2228.8","4000","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("194","KHI 3021 G S B","200502250194","standard","EAN13","5","2","1","1","1","2116.8","3800","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("195","CUS TROPHY G S","200502250195","standard","EAN13","5","2","1","1","1","3584","6400","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("196","CUP CHITAI A","200502250196","standard","EAN13","5","2","1","1","1","952","1700","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("197","CUP CHITAI B","200502250197","standard","EAN13","5","2","1","1","1","2184","3900","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("198","KHI CUP A","200502250198","standard","EAN13","5","2","1","1","1","2940","5250","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("199","KHI CUP B","200502250199","standard","EAN13","5","2","1","1","1","3780","6750","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("200","KHI CUP C","200502250200","standard","EAN13","5","2","1","1","1","5880","10500","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("201","4002 TROPHY","200502250201","standard","EAN13","5","2","1","1","1","210.56","400","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("202","KHI LOTUS LEAF A","200502250202","standard","EAN13","5","2","1","1","1","3360","6000","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("203","KHI LOTUS LEAF B","200502250203","standard","EAN13","5","2","1","1","1","3920","7000","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("204","1966 A TROPHY","200502250204","standard","EAN13","5","2","1","1","1","644","1150","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("205","1788 A TROPHY","200502250205","standard","EAN13","5","2","1","1","1","532","950","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("206","1784 A TROPHY","200502250206","standard","EAN13","5","2","1","1","1","322.56","600","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("207","1784 B TROPHY","200502250207","standard","EAN13","5","2","1","1","1","392","700","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("208","1784 C TROPHY","200502250208","standard","EAN13","5","2","1","1","1","490.56","900","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("209","1785 A TROPHY","200502250209","standard","EAN13","5","2","1","1","1","322.56","600","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("210","1785 B TROPHY","200502250210","standard","EAN13","5","2","1","1","1","392","700","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("211","1785 C TROPHY","200502250211","standard","EAN13","5","2","1","1","1","490.56","900","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("212","22406 C TROPHY","200502250212","standard","EAN13","5","2","1","1","1","935.2","1700","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("213","22368 TROPHY","200502250213","standard","EAN13","5","2","1","1","1","246.4","450","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("214","3021 C TROPHY","200502250214","standard","EAN13","5","2","1","1","1","4480","8000","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("215","3021 B TROPHY","200502250215","standard","EAN13","5","2","1","1","1","2520","4500","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("216","3021 A TROPHY","200502250216","standard","EAN13","5","2","1","1","1","1960","3500","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("217","22304 TROPHY","200502250217","standard","EAN13","5","2","1","1","1","840","1500","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("218","22405 B TROPHY","200502250218","standard","EAN13","5","2","1","1","1","761.6","1400","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("219","22405 C TROPHY","200502250219","standard","EAN13","5","2","1","1","1","1019.2","1850","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("220","22406 A TROPHY","200502250220","standard","EAN13","5","2","1","1","1","543.2","1000","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("221","22406 B TROPHY","200502250221","standard","EAN13","5","2","1","1","1","711.2","1300","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("222","1865 TROPHY","200502250222","standard","EAN13","5","2","1","1","1","406.56","750","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("223","2685 A TROPHY","200502250223","standard","EAN13","5","2","1","1","1","1673.28","3000","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("224","2685 B TROPHY","200502250224","standard","EAN13","5","2","1","1","1","2162.72","3900","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("225","2685 C TROPHY","200502250225","standard","EAN13","5","2","1","1","1","2590.56","4650","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("226","2685 D TROPHY","200502250226","standard","EAN13","5","2","1","1","1","3010.56","5400","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("227","2680 AA TROPHY","200502250227","standard","EAN13","5","2","1","1","1","448","800","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("228","2680 A TROPHY","200502250228","standard","EAN13","5","2","1","1","1","616","1100","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("229","22405 A TROPHY","200502250229","standard","EAN13","5","2","1","1","1","582.4","1050","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("230","3048 A TROPHY","200502250230","standard","EAN13","5","2","1","1","1","3136","5600","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("231","3048 B TROPHY","200502250231","standard","EAN13","5","2","1","1","1","4144","7400","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("232","3043 C TROPHY ","200502250232","standard","EAN13","5","2","1","1","1","2643.2","4750","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("233","568 A TROPHY","200502250233","standard","EAN13","5","2","1","1","1","2380","4250","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("234","568 B TROPHY","200502250234","standard","EAN13","5","2","1","1","1","3080","5500","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("235","568 C TROPHY","200502250235","standard","EAN13","5","2","1","1","1","3920","7000","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("236","3005 AA TROPHY","200502250236","standard","EAN13","5","2","1","1","1","1925.28","3450","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("237","1872 TROPHY","200502250237","standard","EAN13","5","2","1","1","1","594.72","1100","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("238","3005 E TROPHY","200502250238","standard","EAN13","5","2","1","1","1","7448","13300","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("239","3005 F TROPHY","200502250239","standard","EAN13","5","2","1","1","1","10276","18350","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("240","JK CHAMPION TROPHY","200502250240","standard","EAN13","5","2","1","1","1","6720","12000","0","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("241","CUP-3&quot;","200502250241","standard","EAN13","5","2","1","1","1","44.8","80","0","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-26 17:55:10","2025-04-03 14:25:47");
+INSERT INTO products VALUES("242","22303 TROPHY","200502250242","standard","EAN13","5","2","1","1","1","616","1100","0","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-27 17:56:21","2025-04-03 14:25:47");
+INSERT INTO products VALUES("243","22303 TROPHY","200502250243","standard","UPCE","5","2","1","1","1","550","1100","0","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","0","2025-03-27 17:56:21","2025-03-27 17:56:39");
+INSERT INTO products VALUES("244","SS MAGNUM","100103250244","standard","UPCE","1","1","1","1","1","3628.8","5400","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:14:56","2025-04-04 19:14:26");
+INSERT INTO products VALUES("245","SS SUPER POWER","100103250245","standard","UPCE","1","1","1","1","1","6652.8","9900","1","0","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:16:39","2025-04-04 19:14:26");
+INSERT INTO products VALUES("246","SS POWER PLAY","100103250246","standard","UPCE","1","1","1","1","1","5443.2","8100","1","-1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:18:18","2025-04-04 19:14:26");
+INSERT INTO products VALUES("247","SS POWER KW","100103250247","standard","UPCE","1","1","1","1","1","1753.92","2610","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:19:59","2025-04-04 19:14:26");
+INSERT INTO products VALUES("248","SS SKY STUNNER KW","100103250248","standard","UPCE","1","1","1","1","1","1787.52","2660","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:25:19","2025-04-04 19:14:26");
+INSERT INTO products VALUES("249","SS KLASSEN BLADE (SCOOP)","100103250249","standard","UPCE","1","1","1","1","1","1935.36","2880","2","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:31:10","2025-04-04 19:14:26");
+INSERT INTO products VALUES("250","SS SOFT PRO PLAYERS SCOOP","100103250250","standard","UPCE","1","1","1","1","1","1747.2","3000","2","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:34:46","2025-04-04 19:14:26");
+INSERT INTO products VALUES("251","SS PLAYERS JUMBO KW","100103250251","standard","UPCE","1","1","1","1","1","1921.92","3300","4","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:36:38","2025-04-04 19:14:26");
+INSERT INTO products VALUES("252","SS SOFT PRO PLAYERS WITH FIBER SCOOP","100103250252","standard","UPCE","1","1","1","1","1","1456","2500","2","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:39:45","2025-04-04 19:14:26");
+INSERT INTO products VALUES("253","BAT SS TILAK VERMA KW(NP)","100103250253","standard","UPCE","1","1","1","1","1","1787.52","2660","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:41:08","2025-04-04 19:14:26");
+INSERT INTO products VALUES("254","BAT SS JADDU KW (NP)","100103250254","standard","UPCE","1","1","1","1","1","1787.52","2660","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:42:26","2025-04-04 19:14:26");
+INSERT INTO products VALUES("255","SS KASHMIR WILLOW KIT FULL","800103250255","standard","UPCE","1","8","1","1","1","4277.50","6160","1","1","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 16:57:51","2025-04-04 19:14:26");
+INSERT INTO products VALUES("256","SS PRINCE HELMET","110103250256","standard","UPCE","1","11","1","1","1","994.98","1360","1","0","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 18:07:05","2025-04-04 19:14:26");
+INSERT INTO products VALUES("257","SS CLASSIC DUFFLE BAG","100103250257","standard","UPCE","1","1","1","1","1","695.02","950","1","-2","","","","","3","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 18:11:25","2025-04-04 19:14:26");
+INSERT INTO products VALUES("258","K/W SPG LEATHER PREMIUM","100703250258","standard","UPCE","7","1","1","1","1","2240","4999","10","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 19:40:40","2025-04-01 18:51:39");
+INSERT INTO products VALUES("259","K/W SPG LEATHER SPECIAL","100703250259","standard","UPCE","7","1","1","1","1","1680","3999","5","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 19:40:40","2025-04-01 18:51:39");
+INSERT INTO products VALUES("260","K/W SPG KATHUA SPECIAL","100703250260","standard","UPCE","7","1","1","1","1","1176","2299","8","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 19:40:40","2025-04-01 18:51:39");
+INSERT INTO products VALUES("261","K/W SPG KATHUA BURNED","100703250261","standard","UPCE","7","1","1","1","1","896","1699","7","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 19:40:40","2025-04-01 18:51:39");
+INSERT INTO products VALUES("262","K/W SPG KATHUA SPECIAL GRADE 2","100703250262","standard","UPCE","7","1","1","1","1","1176","1999","7","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 19:49:27","2025-04-01 18:51:39");
+INSERT INTO products VALUES("263","MUMBAI","200502250263","standard","EAN13","5","2","1","1","1","952","3500","0","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-29 20:43:59","2025-04-03 14:25:47");
+INSERT INTO products VALUES("264","CROWN","200502250264","standard","EAN13","5","2","1","1","1","2184","8000","0","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-03-29 20:45:47","2025-04-03 14:25:47");
+INSERT INTO products VALUES("265","3047 A TROPHY","200503250265","standard","EAN13","5","2","1","1","1","2844.8","5100","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:06:41","2025-04-04 18:48:58");
+INSERT INTO products VALUES("266","3047 B TROPHY","200503250266","standard","EAN13","5","2","1","1","1","3152.8","5650","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:06:41","2025-04-04 18:48:58");
+INSERT INTO products VALUES("267","3047 C TROPHY","200503250267","standard","EAN13","5","2","1","1","1","4004","7150","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("268","3031 A TROPHY","200503250268","standard","EAN13","5","2","1","1","1","5376","9600","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("269","3031 B TROPHY","200503250269","standard","EAN13","5","2","1","1","1","6944","12400","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("270","2292 A TROPHY","200503250270","standard","EAN13","5","2","1","1","1","1870.4","3350","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("271","2292 B TROPHY","200503250271","standard","EAN13","5","2","1","1","1","2452.8","4400","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("272","2292 C TROPHY","200503250272","standard","EAN13","5","2","1","1","1","3270.4","5850","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("273","2291 A TROPHY","200503250273","standard","EAN13","5","2","1","1","1","1814.4","3250","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("274","2291 B TROPHY","200503250274","standard","EAN13","5","2","1","1","1","2374.4","4250","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("275","2291 C TROPHY","200503250275","standard","EAN13","5","2","1","1","1","3158.4","5650","1","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("276","537 B TROPHY","200503250276","standard","EAN13","5","2","1","1","1","1330.56","2400","2","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("277","537 C TROPHY","200503250277","standard","EAN13","5","2","1","1","1","1589.28","2850","2","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("278","503 C TROPHY","200503250278","standard","EAN13","5","2","1","1","1","5460","9750","2","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("279","503 B TROPHY","200503250279","standard","EAN13","5","2","1","1","1","4648","8300","2","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("280","503 A TROPHY","200503250280","standard","EAN13","5","2","1","1","1","3241.28","5800","2","","","","","","2","2","zummXD2dvAtI.png","","","","0","","0","","","","","","1","2025-03-29 21:09:10","2025-04-04 18:48:58");
+INSERT INTO products VALUES("281","PACKAGING 5","140902250281","standard","EAN13","9","14","1","1","1","10.5","10.5","0","","","","","","1","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-01 15:38:58","2025-04-03 18:50:40");
+INSERT INTO products VALUES("282","PACKAGING 12","140902250282","standard","EAN13","9","14","1","1","1","11.2","11.2","297","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-01 15:38:58","2025-04-04 18:48:58");
+INSERT INTO products VALUES("283","PACKAGING 18","140902250283","standard","EAN13","9","14","1","1","1","11.8","11.8","2365","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-01 15:38:58","2025-04-05 14:30:03");
+INSERT INTO products VALUES("284","PACKAGING 28","140902250284","standard","EAN13","9","14","1","1","1","12.8","12.8","0","","","","","","4","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-01 15:38:58","2025-04-03 18:50:40");
+INSERT INTO products VALUES("285","CB03B K/W BIGBASH PRO","100303250285","standard","UPCE","3","1","1","1","1","1181.04","3499","15","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-01 18:20:15","2025-04-03 18:55:41");
+INSERT INTO products VALUES("286","SG SIERRA 150","100203250286","standard","EAN13","2","1","1","1","1","6406.4","11000","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("287","SG COBRA XTREME","100203250287","standard","EAN13","2","1","1","1","1","9576","15000","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("288","SG HP SPARK","100203250288","standard","EAN13","2","1","1","1","1","2096.64","3600","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("289","SG KLR SPARK","100203250289","standard","EAN13","2","1","1","1","1","1980.16","3400","2","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("290","SG HP FLICKER","100203250290","standard","EAN13","2","1","1","1","1","1572.48","2700","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("291","SG STROKEWELL XTREME","100203250291","standard","EAN13","2","1","1","1","1","3203.2","5500","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("292","SG CLUB RED","900203250292","standard","EAN13","2","9","1","1","1","694.4","1000","12","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("293","SG CLUB WHITE","900203250293","standard","EAN13","2","9","1","1","1","798.56","1150","12","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("294","SG TENNIS T-1600","100203250294","standard","EAN13","2","1","1","1","1","1747.2","3000","3","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("295","SG TENNIS T-1000","100203250295","standard","EAN13","2","1","1","1","1","1106.56","1900","3","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("296","SG T-FLAME","100203250296","standard","EAN13","2","1","1","1","1","1281.28","2200","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("297","SG SAVAGE EW COMBO","800203250297","standard","EAN13","2","8","1","1","1","9865.8336","15454","1","","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("298","SG KITBAG EW COMBO","120203250298","standard","EAN13","2","12","1","1","1","795.0132","1182","1","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("299","SG HELMET EW COMBO","110203250299","standard","EAN13","2","11","1","1","1","917.4264","1364","1","","","","","","3","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 14:54:37","2025-04-05 14:56:44");
+INSERT INTO products VALUES("300","BSE TENNIS BALL YELLOW HEAVY","900803250300","standard","UPCE","8","9","1","1","1","44.98","70","0","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 15:21:19","2025-04-05 15:21:19");
+INSERT INTO products VALUES("301","BSE TENNIS BALL YELLOW LIGHT","900803250301","standard","UPCE","8","9","1","1","1","44.98","70","0","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 15:22:08","2025-04-05 15:22:08");
+INSERT INTO products VALUES("302","BSE TENNIS BALL YELLOW ULTRA LIGHT","900803250302","standard","UPCE","8","9","1","1","1","44.98","70","0","1","","","","","2","2","zummXD2dvAtI.png","","","","","","","","","","","","1","2025-04-05 15:23:31","2025-04-05 15:23:31");
+
+
+
+CREATE TABLE `purchase_product_return` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `return_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `product_batch_id` int(11) DEFAULT NULL,
+  `variant_id` int(11) DEFAULT NULL,
+  `imei_number` text DEFAULT NULL,
+  `qty` double NOT NULL,
+  `purchase_unit_id` int(11) NOT NULL,
+  `net_unit_cost` double NOT NULL,
+  `discount` double NOT NULL,
+  `tax_rate` double NOT NULL,
+  `tax` double NOT NULL,
+  `total` double NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `purchases` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `supplier_id` int(11) DEFAULT NULL,
+  `item` int(11) NOT NULL,
+  `total_qty` double NOT NULL,
+  `total_discount` double NOT NULL,
+  `total_tax` double NOT NULL,
+  `total_cost` double NOT NULL,
+  `order_tax_rate` double DEFAULT NULL,
+  `order_tax` double DEFAULT NULL,
+  `order_discount` double DEFAULT NULL,
+  `shipping_cost` double DEFAULT NULL,
+  `grand_total` double NOT NULL,
+  `paid_amount` double NOT NULL,
+  `status` int(11) NOT NULL,
+  `payment_status` int(11) NOT NULL,
+  `document` varchar(191) DEFAULT NULL,
+  `note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO purchases VALUES("5","pr-20250401-062214","1","1","1","2","38","0","1925.7","17973.2","0","0","0","0","17973.2","0","1","1","","NEED TO UPDATE PACKAGE QTY IN DATABASE MANUALLY","2025-04-01 18:22:14","2025-04-03 18:55:41");
+INSERT INTO purchases VALUES("6","pr-20250401-065139","1","1","4","5","37","0","5862","54712","0","0","","","54712","0","1","1","","","2025-04-01 18:51:39","2025-04-01 18:51:39");
+INSERT INTO purchases VALUES("7","pr-20250403-073218","1","1","1","26","417","0","9780.05","91280.45","0","0","","","91280.45","0","1","1","","","2025-04-03 19:32:18","2025-04-03 19:32:18");
+INSERT INTO purchases VALUES("8","pr-20250404-064858","1","1","3","17","225","0","7723.44","72085.44","0","0","","","72085.44","0","1","1","","","2025-04-04 18:48:58","2025-04-04 18:48:58");
+INSERT INTO purchases VALUES("9","pr-20250404-071426","1","1","5","14","20","0","5088.18","46773.58","0","0","","","46773.58","0","1","1","","","2025-04-04 19:14:26","2025-04-04 19:14:26");
+INSERT INTO purchases VALUES("10","pr-20250404-073733","1","1","2","23","612","0","10062.99","91171.24","0","0","","","91171.24","0","1","1","","","2025-04-04 19:37:33","2025-04-04 19:37:33");
+INSERT INTO purchases VALUES("11","pr-20250404-074852","1","1","2","44","1120","0","16684.69","142866.26","0","0","","","142866.26","0","1","1","","","2025-04-04 19:48:52","2025-04-04 19:48:52");
+INSERT INTO purchases VALUES("12","pr-20250405-023003","1","1","2","76","1563","0","21017.04","147692.38","0","0","","","147692.38","0","1","1","","","2025-04-05 14:30:03","2025-04-05 14:30:03");
+INSERT INTO purchases VALUES("13","pr-20250405-025644","1","1","5","14","41","0","7165.39","66151.39","0","0","","","66151.39","0","1","1","","","2025-04-05 14:56:44","2025-04-05 14:56:44");
+
+
+
+CREATE TABLE `quotations` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `biller_id` int(11) NOT NULL,
+  `supplier_id` int(11) DEFAULT NULL,
+  `customer_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `item` int(11) NOT NULL,
+  `total_qty` double NOT NULL,
+  `total_discount` double NOT NULL,
+  `total_tax` double NOT NULL,
+  `total_price` double NOT NULL,
+  `order_tax_rate` double DEFAULT NULL,
+  `order_tax` double DEFAULT NULL,
+  `order_discount` double DEFAULT NULL,
+  `shipping_cost` double DEFAULT NULL,
+  `grand_total` double NOT NULL,
+  `quotation_status` int(11) NOT NULL,
+  `document` varchar(191) DEFAULT NULL,
+  `note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `return_purchases` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `supplier_id` int(11) DEFAULT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `item` int(11) NOT NULL,
+  `total_qty` double NOT NULL,
+  `total_discount` double NOT NULL,
+  `total_tax` double NOT NULL,
+  `total_cost` double NOT NULL,
+  `order_tax_rate` double DEFAULT NULL,
+  `order_tax` double DEFAULT NULL,
+  `grand_total` double NOT NULL,
+  `document` varchar(191) DEFAULT NULL,
+  `return_note` text DEFAULT NULL,
+  `staff_note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `returns` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `cash_register_id` int(11) DEFAULT NULL,
+  `customer_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `biller_id` int(11) NOT NULL,
+  `account_id` int(11) NOT NULL,
+  `item` int(11) NOT NULL,
+  `total_qty` double NOT NULL,
+  `total_discount` double NOT NULL,
+  `total_tax` double NOT NULL,
+  `total_price` double NOT NULL,
+  `order_tax_rate` double DEFAULT NULL,
+  `order_tax` double DEFAULT NULL,
+  `grand_total` double NOT NULL,
+  `document` varchar(191) DEFAULT NULL,
+  `return_note` text DEFAULT NULL,
+  `staff_note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `reward_point_settings` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `per_point_amount` double NOT NULL,
+  `minimum_amount` double NOT NULL,
+  `duration` int(11) DEFAULT NULL,
+  `type` varchar(191) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO reward_point_settings VALUES("1","300","1000","1","Year","1","2021-06-08 15:40:15","2021-06-27 05:20:55");
+
+
+
+CREATE TABLE `role_has_permissions` (
+  `permission_id` int(10) unsigned NOT NULL,
+  `role_id` int(10) unsigned NOT NULL,
+  PRIMARY KEY (`permission_id`,`role_id`),
+  KEY `role_has_permissions_role_id_foreign` (`role_id`),
+  CONSTRAINT `role_has_permissions_permission_id_foreign` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `role_has_permissions_role_id_foreign` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO role_has_permissions VALUES("4","1");
+INSERT INTO role_has_permissions VALUES("4","2");
+INSERT INTO role_has_permissions VALUES("4","4");
+INSERT INTO role_has_permissions VALUES("5","1");
+INSERT INTO role_has_permissions VALUES("5","2");
+INSERT INTO role_has_permissions VALUES("6","1");
+INSERT INTO role_has_permissions VALUES("6","2");
+INSERT INTO role_has_permissions VALUES("6","4");
+INSERT INTO role_has_permissions VALUES("7","1");
+INSERT INTO role_has_permissions VALUES("7","2");
+INSERT INTO role_has_permissions VALUES("7","4");
+INSERT INTO role_has_permissions VALUES("8","1");
+INSERT INTO role_has_permissions VALUES("8","2");
+INSERT INTO role_has_permissions VALUES("8","4");
+INSERT INTO role_has_permissions VALUES("9","1");
+INSERT INTO role_has_permissions VALUES("9","2");
+INSERT INTO role_has_permissions VALUES("9","4");
+INSERT INTO role_has_permissions VALUES("10","1");
+INSERT INTO role_has_permissions VALUES("10","2");
+INSERT INTO role_has_permissions VALUES("11","1");
+INSERT INTO role_has_permissions VALUES("11","2");
+INSERT INTO role_has_permissions VALUES("12","1");
+INSERT INTO role_has_permissions VALUES("12","2");
+INSERT INTO role_has_permissions VALUES("12","4");
+INSERT INTO role_has_permissions VALUES("13","1");
+INSERT INTO role_has_permissions VALUES("13","2");
+INSERT INTO role_has_permissions VALUES("13","4");
+INSERT INTO role_has_permissions VALUES("14","1");
+INSERT INTO role_has_permissions VALUES("14","2");
+INSERT INTO role_has_permissions VALUES("15","1");
+INSERT INTO role_has_permissions VALUES("15","2");
+INSERT INTO role_has_permissions VALUES("16","1");
+INSERT INTO role_has_permissions VALUES("16","2");
+INSERT INTO role_has_permissions VALUES("17","1");
+INSERT INTO role_has_permissions VALUES("17","2");
+INSERT INTO role_has_permissions VALUES("18","1");
+INSERT INTO role_has_permissions VALUES("18","2");
+INSERT INTO role_has_permissions VALUES("19","1");
+INSERT INTO role_has_permissions VALUES("19","2");
+INSERT INTO role_has_permissions VALUES("20","1");
+INSERT INTO role_has_permissions VALUES("20","2");
+INSERT INTO role_has_permissions VALUES("20","4");
+INSERT INTO role_has_permissions VALUES("21","1");
+INSERT INTO role_has_permissions VALUES("21","2");
+INSERT INTO role_has_permissions VALUES("21","4");
+INSERT INTO role_has_permissions VALUES("22","1");
+INSERT INTO role_has_permissions VALUES("22","2");
+INSERT INTO role_has_permissions VALUES("22","4");
+INSERT INTO role_has_permissions VALUES("23","1");
+INSERT INTO role_has_permissions VALUES("23","2");
+INSERT INTO role_has_permissions VALUES("24","1");
+INSERT INTO role_has_permissions VALUES("24","2");
+INSERT INTO role_has_permissions VALUES("24","4");
+INSERT INTO role_has_permissions VALUES("25","1");
+INSERT INTO role_has_permissions VALUES("25","2");
+INSERT INTO role_has_permissions VALUES("25","4");
+INSERT INTO role_has_permissions VALUES("26","1");
+INSERT INTO role_has_permissions VALUES("26","2");
+INSERT INTO role_has_permissions VALUES("27","1");
+INSERT INTO role_has_permissions VALUES("27","2");
+INSERT INTO role_has_permissions VALUES("28","1");
+INSERT INTO role_has_permissions VALUES("28","2");
+INSERT INTO role_has_permissions VALUES("28","4");
+INSERT INTO role_has_permissions VALUES("29","1");
+INSERT INTO role_has_permissions VALUES("29","2");
+INSERT INTO role_has_permissions VALUES("29","4");
+INSERT INTO role_has_permissions VALUES("30","1");
+INSERT INTO role_has_permissions VALUES("30","2");
+INSERT INTO role_has_permissions VALUES("31","1");
+INSERT INTO role_has_permissions VALUES("31","2");
+INSERT INTO role_has_permissions VALUES("32","1");
+INSERT INTO role_has_permissions VALUES("32","2");
+INSERT INTO role_has_permissions VALUES("33","1");
+INSERT INTO role_has_permissions VALUES("33","2");
+INSERT INTO role_has_permissions VALUES("34","1");
+INSERT INTO role_has_permissions VALUES("34","2");
+INSERT INTO role_has_permissions VALUES("35","1");
+INSERT INTO role_has_permissions VALUES("35","2");
+INSERT INTO role_has_permissions VALUES("36","1");
+INSERT INTO role_has_permissions VALUES("36","2");
+INSERT INTO role_has_permissions VALUES("37","1");
+INSERT INTO role_has_permissions VALUES("37","2");
+INSERT INTO role_has_permissions VALUES("38","1");
+INSERT INTO role_has_permissions VALUES("38","2");
+INSERT INTO role_has_permissions VALUES("39","1");
+INSERT INTO role_has_permissions VALUES("39","2");
+INSERT INTO role_has_permissions VALUES("40","1");
+INSERT INTO role_has_permissions VALUES("40","2");
+INSERT INTO role_has_permissions VALUES("41","1");
+INSERT INTO role_has_permissions VALUES("41","2");
+INSERT INTO role_has_permissions VALUES("42","1");
+INSERT INTO role_has_permissions VALUES("42","2");
+INSERT INTO role_has_permissions VALUES("43","1");
+INSERT INTO role_has_permissions VALUES("43","2");
+INSERT INTO role_has_permissions VALUES("44","1");
+INSERT INTO role_has_permissions VALUES("44","2");
+INSERT INTO role_has_permissions VALUES("45","1");
+INSERT INTO role_has_permissions VALUES("45","2");
+INSERT INTO role_has_permissions VALUES("46","1");
+INSERT INTO role_has_permissions VALUES("46","2");
+INSERT INTO role_has_permissions VALUES("47","1");
+INSERT INTO role_has_permissions VALUES("47","2");
+INSERT INTO role_has_permissions VALUES("48","1");
+INSERT INTO role_has_permissions VALUES("48","2");
+INSERT INTO role_has_permissions VALUES("49","1");
+INSERT INTO role_has_permissions VALUES("49","2");
+INSERT INTO role_has_permissions VALUES("50","1");
+INSERT INTO role_has_permissions VALUES("50","2");
+INSERT INTO role_has_permissions VALUES("51","1");
+INSERT INTO role_has_permissions VALUES("51","2");
+INSERT INTO role_has_permissions VALUES("52","1");
+INSERT INTO role_has_permissions VALUES("52","2");
+INSERT INTO role_has_permissions VALUES("53","1");
+INSERT INTO role_has_permissions VALUES("53","2");
+INSERT INTO role_has_permissions VALUES("54","1");
+INSERT INTO role_has_permissions VALUES("54","2");
+INSERT INTO role_has_permissions VALUES("55","1");
+INSERT INTO role_has_permissions VALUES("55","2");
+INSERT INTO role_has_permissions VALUES("55","4");
+INSERT INTO role_has_permissions VALUES("56","1");
+INSERT INTO role_has_permissions VALUES("56","2");
+INSERT INTO role_has_permissions VALUES("56","4");
+INSERT INTO role_has_permissions VALUES("57","1");
+INSERT INTO role_has_permissions VALUES("57","2");
+INSERT INTO role_has_permissions VALUES("57","4");
+INSERT INTO role_has_permissions VALUES("58","1");
+INSERT INTO role_has_permissions VALUES("58","2");
+INSERT INTO role_has_permissions VALUES("59","1");
+INSERT INTO role_has_permissions VALUES("59","2");
+INSERT INTO role_has_permissions VALUES("60","1");
+INSERT INTO role_has_permissions VALUES("60","2");
+INSERT INTO role_has_permissions VALUES("61","1");
+INSERT INTO role_has_permissions VALUES("61","2");
+INSERT INTO role_has_permissions VALUES("62","1");
+INSERT INTO role_has_permissions VALUES("62","2");
+INSERT INTO role_has_permissions VALUES("63","1");
+INSERT INTO role_has_permissions VALUES("63","2");
+INSERT INTO role_has_permissions VALUES("63","4");
+INSERT INTO role_has_permissions VALUES("64","1");
+INSERT INTO role_has_permissions VALUES("64","2");
+INSERT INTO role_has_permissions VALUES("64","4");
+INSERT INTO role_has_permissions VALUES("65","1");
+INSERT INTO role_has_permissions VALUES("65","2");
+INSERT INTO role_has_permissions VALUES("66","1");
+INSERT INTO role_has_permissions VALUES("66","2");
+INSERT INTO role_has_permissions VALUES("67","1");
+INSERT INTO role_has_permissions VALUES("67","2");
+INSERT INTO role_has_permissions VALUES("68","1");
+INSERT INTO role_has_permissions VALUES("68","2");
+INSERT INTO role_has_permissions VALUES("69","1");
+INSERT INTO role_has_permissions VALUES("69","2");
+INSERT INTO role_has_permissions VALUES("70","1");
+INSERT INTO role_has_permissions VALUES("70","2");
+INSERT INTO role_has_permissions VALUES("71","1");
+INSERT INTO role_has_permissions VALUES("71","2");
+INSERT INTO role_has_permissions VALUES("72","1");
+INSERT INTO role_has_permissions VALUES("72","2");
+INSERT INTO role_has_permissions VALUES("73","1");
+INSERT INTO role_has_permissions VALUES("73","2");
+INSERT INTO role_has_permissions VALUES("74","1");
+INSERT INTO role_has_permissions VALUES("74","2");
+INSERT INTO role_has_permissions VALUES("75","1");
+INSERT INTO role_has_permissions VALUES("75","2");
+INSERT INTO role_has_permissions VALUES("76","1");
+INSERT INTO role_has_permissions VALUES("76","2");
+INSERT INTO role_has_permissions VALUES("77","1");
+INSERT INTO role_has_permissions VALUES("77","2");
+INSERT INTO role_has_permissions VALUES("78","1");
+INSERT INTO role_has_permissions VALUES("78","2");
+INSERT INTO role_has_permissions VALUES("79","1");
+INSERT INTO role_has_permissions VALUES("79","2");
+INSERT INTO role_has_permissions VALUES("80","1");
+INSERT INTO role_has_permissions VALUES("80","2");
+INSERT INTO role_has_permissions VALUES("81","1");
+INSERT INTO role_has_permissions VALUES("81","2");
+INSERT INTO role_has_permissions VALUES("82","1");
+INSERT INTO role_has_permissions VALUES("82","2");
+INSERT INTO role_has_permissions VALUES("83","1");
+INSERT INTO role_has_permissions VALUES("83","2");
+INSERT INTO role_has_permissions VALUES("84","1");
+INSERT INTO role_has_permissions VALUES("84","2");
+INSERT INTO role_has_permissions VALUES("85","1");
+INSERT INTO role_has_permissions VALUES("85","2");
+INSERT INTO role_has_permissions VALUES("86","1");
+INSERT INTO role_has_permissions VALUES("86","2");
+INSERT INTO role_has_permissions VALUES("87","1");
+INSERT INTO role_has_permissions VALUES("87","2");
+INSERT INTO role_has_permissions VALUES("88","1");
+INSERT INTO role_has_permissions VALUES("88","2");
+INSERT INTO role_has_permissions VALUES("89","1");
+INSERT INTO role_has_permissions VALUES("89","2");
+INSERT INTO role_has_permissions VALUES("90","1");
+INSERT INTO role_has_permissions VALUES("90","2");
+INSERT INTO role_has_permissions VALUES("91","1");
+INSERT INTO role_has_permissions VALUES("91","2");
+INSERT INTO role_has_permissions VALUES("92","1");
+INSERT INTO role_has_permissions VALUES("92","2");
+INSERT INTO role_has_permissions VALUES("93","1");
+INSERT INTO role_has_permissions VALUES("93","2");
+INSERT INTO role_has_permissions VALUES("94","1");
+INSERT INTO role_has_permissions VALUES("94","2");
+INSERT INTO role_has_permissions VALUES("95","1");
+INSERT INTO role_has_permissions VALUES("95","2");
+INSERT INTO role_has_permissions VALUES("96","1");
+INSERT INTO role_has_permissions VALUES("96","2");
+INSERT INTO role_has_permissions VALUES("97","1");
+INSERT INTO role_has_permissions VALUES("97","2");
+INSERT INTO role_has_permissions VALUES("98","1");
+INSERT INTO role_has_permissions VALUES("98","2");
+INSERT INTO role_has_permissions VALUES("99","1");
+INSERT INTO role_has_permissions VALUES("99","2");
+INSERT INTO role_has_permissions VALUES("100","1");
+INSERT INTO role_has_permissions VALUES("100","2");
+INSERT INTO role_has_permissions VALUES("101","1");
+INSERT INTO role_has_permissions VALUES("101","2");
+INSERT INTO role_has_permissions VALUES("102","1");
+INSERT INTO role_has_permissions VALUES("102","2");
+INSERT INTO role_has_permissions VALUES("103","1");
+INSERT INTO role_has_permissions VALUES("103","2");
+INSERT INTO role_has_permissions VALUES("104","1");
+INSERT INTO role_has_permissions VALUES("104","2");
+INSERT INTO role_has_permissions VALUES("105","1");
+INSERT INTO role_has_permissions VALUES("105","2");
+
+
+
+CREATE TABLE `roles` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `description` text DEFAULT NULL,
+  `guard_name` varchar(191) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO roles VALUES("1","Admin","admin can access all data...","web","1","2018-06-01 23:46:44","2018-06-02 23:13:05");
+INSERT INTO roles VALUES("2","Owner","Owner of shop...","web","1","2018-10-22 02:38:13","2018-10-22 02:38:13");
+INSERT INTO roles VALUES("4","staff","staff has specific acess...","web","1","2018-06-02 00:05:27","2018-06-02 00:05:27");
+INSERT INTO roles VALUES("5","Customer","","web","1","2020-11-05 06:43:16","2020-11-15 00:24:15");
+
+
+
+CREATE TABLE `sales` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `cash_register_id` int(11) DEFAULT NULL,
+  `customer_id` int(11) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `biller_id` int(11) DEFAULT NULL,
+  `item` int(11) NOT NULL,
+  `total_qty` double NOT NULL,
+  `total_discount` double NOT NULL,
+  `total_tax` double NOT NULL,
+  `total_price` double NOT NULL,
+  `grand_total` double NOT NULL,
+  `order_tax_rate` double DEFAULT NULL,
+  `order_tax` double DEFAULT NULL,
+  `order_discount` double DEFAULT NULL,
+  `coupon_id` int(11) DEFAULT NULL,
+  `coupon_discount` double DEFAULT NULL,
+  `shipping_cost` double DEFAULT NULL,
+  `sale_status` int(11) NOT NULL,
+  `payment_status` int(11) NOT NULL,
+  `document` varchar(191) DEFAULT NULL,
+  `paid_amount` double DEFAULT NULL,
+  `sale_note` text DEFAULT NULL,
+  `staff_note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `stock_counts` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `warehouse_id` int(11) NOT NULL,
+  `category_id` varchar(191) DEFAULT NULL,
+  `brand_id` varchar(191) DEFAULT NULL,
+  `user_id` int(11) NOT NULL,
+  `type` varchar(191) NOT NULL,
+  `initial_file` varchar(191) DEFAULT NULL,
+  `final_file` varchar(191) DEFAULT NULL,
+  `note` text DEFAULT NULL,
+  `is_adjusted` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `suppliers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `image` varchar(191) DEFAULT NULL,
+  `company_name` varchar(191) NOT NULL,
+  `vat_number` varchar(191) DEFAULT NULL,
+  `email` varchar(191) NOT NULL,
+  `phone_number` varchar(191) NOT NULL,
+  `address` varchar(191) NOT NULL,
+  `city` varchar(191) NOT NULL,
+  `state` varchar(191) DEFAULT NULL,
+  `postal_code` varchar(191) DEFAULT NULL,
+  `country` varchar(191) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO suppliers VALUES("1","M/S GREENLAND ENTERPRISES","","M/S GREENLAND ENTERPRISES","","greenlandentp@yahoo.com","09319367260,07417034518","Works-72, RAJVANSH VIHAR, GARH ROAD MEERUT-250004 Off- 134/2, ARYA NAGAR S.K.ROAD MEERUT-250002","MEERUT","UP","250004","INDIA","1","2025-03-25 19:01:08","2025-03-25 19:01:08");
+INSERT INTO suppliers VALUES("2","Gupta Creations","","Gupta Creations","","guptacreations2018@gmail.com","09837032903,09837088348","Near Kokarpur Puliya, Ladawali, Kanth Road Moradabad - 244504","Moradabad","UP","244504","INDIA","1","2025-03-26 11:12:07","2025-03-26 11:12:07");
+INSERT INTO suppliers VALUES("3","KN TRADERS PVT. LTD.","","Kanhya Lal Nirmal Kumar T.Pvt.Ltd.","","kntrophies@gmail.com","9837093724,9927809385","Niryat Nagar, Delhi Road, Moradabad","Moradabad","UP","244504","INDIA","1","2025-03-29 15:46:17","2025-03-29 15:46:17");
+INSERT INTO suppliers VALUES("4","YORK INTERNATIONAL","","YORK INTERNATIONAL","","DUMMY@GMAIL.COM","9419460786,7006847211,","C-5 OLD INDUSTRIAL ESTATE, HATLI MORH","KATHUA","JNK","","INDIA","1","2025-03-29 16:00:37","2025-03-29 16:00:37");
+INSERT INTO suppliers VALUES("5","GRACIOUS SPORTS","","GRACIOUS SPORTS AGENCIES","","GRACIOUSSPORTSAGENCIES@GMAIL.COM","8868981111,9412782890","SURAJ KUND SPORTS COLONY, MEERUT","MEERUT","UP","250004","INDIA","1","2025-03-29 16:06:51","2025-03-29 16:06:51");
+INSERT INTO suppliers VALUES("6","MAHAVIR SPORTS","","MAHAVIR SPORTS","","DUMMY@gmail.com","9872980384","JALANDHAR","JALANDHAR","PUNJAB","144021","INDIA","1","2025-04-05 15:31:45","2025-04-05 15:31:45");
+
+
+
+CREATE TABLE `taxes` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `rate` double NOT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO taxes VALUES("1","5","5","1","2025-03-24 17:29:32","2025-03-24 17:29:32");
+INSERT INTO taxes VALUES("2","12","12","1","2025-03-24 17:29:40","2025-03-24 17:29:40");
+INSERT INTO taxes VALUES("3","18","18","1","2025-03-24 17:29:55","2025-03-24 17:29:55");
+INSERT INTO taxes VALUES("4","28","28","1","2025-03-24 17:30:07","2025-03-24 17:30:07");
+
+
+
+CREATE TABLE `transfers` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `reference_no` varchar(191) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `status` int(11) NOT NULL,
+  `from_warehouse_id` int(11) NOT NULL,
+  `to_warehouse_id` int(11) NOT NULL,
+  `item` int(11) NOT NULL,
+  `total_qty` double NOT NULL,
+  `total_tax` double NOT NULL,
+  `total_cost` double NOT NULL,
+  `shipping_cost` double DEFAULT NULL,
+  `grand_total` double NOT NULL,
+  `document` varchar(191) DEFAULT NULL,
+  `note` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+CREATE TABLE `units` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `unit_code` varchar(191) NOT NULL,
+  `unit_name` varchar(191) NOT NULL,
+  `base_unit` int(11) DEFAULT NULL,
+  `operator` varchar(191) DEFAULT NULL,
+  `operation_value` double DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO units VALUES("1","PCS","PIECE","","*","1","1","2025-03-24 17:25:34","2025-03-24 17:25:34");
+
+
+
+CREATE TABLE `users` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `email` varchar(191) NOT NULL,
+  `password` varchar(191) NOT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
+  `phone` varchar(191) NOT NULL,
+  `company_name` varchar(191) DEFAULT NULL,
+  `role_id` int(11) NOT NULL,
+  `biller_id` int(11) DEFAULT NULL,
+  `warehouse_id` int(11) DEFAULT NULL,
+  `is_active` tinyint(1) NOT NULL,
+  `is_deleted` tinyint(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO users VALUES("1","admin@jkindia","Jkindiaenterprise@gmail.com","$2y$10$y6Gn.JDphRQ1FkrgteNLNelaaL1C07M0ghXAe3l3qKL8k7yuGC2p2","b84vqRAaxc3Fna0c7VqqKDPhw9uSFWW1XVbVcYNX2FKVMWzeoy1FWBmaa3jF","9909922555","JK INDIA ENTERPRICE","1","","","1","0","2018-06-02 03:24:15","2025-03-24 16:42:06");
+INSERT INTO users VALUES("3","dhiman da","dhiman@gmail.com","$2y$10$Fef6vu5E67nm11hX7V5a2u1ThNCQ6n9DRCvRF9TD7stk.Pmt2R6O.","5ehQM6JIfiQfROgTbB5let0Z93vjLHS7rd9QD5RPNgOxli3xdo7fykU7vtTt","212","lioncoders","1","","","0","1","2018-06-13 22:00:31","2020-11-05 07:06:51");
+INSERT INTO users VALUES("6","test","test@gmail.com","$2y$10$TDAeHcVqHyCmurki0wjLZeIl1SngKX3WLOhyTiCoZG3souQfqv.LS","KpW1gYYlOFacumklO2IcRfSsbC3KcWUZzOI37gqoqM388Xie6KdhaOHIFEYm","1234","212312","4","","","0","1","2018-06-23 03:05:33","2018-06-23 03:13:45");
+INSERT INTO users VALUES("8","test","test@yahoo.com","$2y$10$hlMigidZV0j2/IPkgE/xsOSb8WM2IRlsMv.1hg1NM7kfyd6bGX3hC","","31231","","4","","","0","1","2018-06-24 22:35:49","2018-07-02 01:07:39");
+INSERT INTO users VALUES("9","staff","anda@gmail.com","$2y$10$kxDbnynB6mB1e1w3pmtbSOlSxy/WwbLPY5TJpMi0Opao5ezfuQjQm","dLNcktdks0IxKepKusPC61sjhCPt6UXBhYwXwxbQe89o2ZOQBJo5YZ9oteEA","3123","","4","5","1","0","1","2018-07-02 01:08:08","2025-03-24 16:49:46");
+INSERT INTO users VALUES("10","abul","abul@alpha.com","$2y$10$5zgB2OOMyNBNVAd.QOQIju5a9fhNnTqPx5H6s4oFlXhNiF6kXEsPq","x7HlttI5bM0vSKViqATaowHFJkLS3PHwfvl7iJdFl5Z1SsyUgWCVbLSgAoi0","1234","anda","1","","","0","1","2018-09-07 23:44:48","2025-03-24 16:49:46");
+INSERT INTO users VALUES("11","teststaff","a@a.com","$2y$10$5KNBIIhZzvvZEQEhkHaZGu.Q8bbQNfqYvYgL5N55B8Pb4P5P/b/Li","DkHDEcCA0QLfsKPkUK0ckL0CPM6dPiJytNa0k952gyTbeAyMthW3vi7IRitp","111","aa","4","5","1","0","1","2018-10-22 02:47:56","2018-10-23 02:10:56");
+INSERT INTO users VALUES("12","john","john@gmail.com","$2y$10$P/pN2J/uyTYNzQy2kRqWwuSv7P2f6GE/ykBwtHdda7yci3XsfOKWe","O0f1WJBVjT5eKYl3Js5l1ixMMtoU6kqrH7hbHDx9I1UCcD9CmiSmCBzHbQZg","10001","","4","2","2","0","1","2018-12-30 00:48:37","2019-03-06 04:59:49");
+INSERT INTO users VALUES("13","jjj","test@test.com","$2y$10$/Qx3gHWYWUhlF1aPfzXaCeZA7fRzfSEyCIOnk/dcC4ejO8PsoaalG","","1213","","1","","","0","1","2019-01-03 00:08:31","2019-03-03 04:02:29");
+INSERT INTO users VALUES("19","shakalaka","shakalaka@gmail.com","$2y$10$ketLWT0Ib/JXpo00eJlxoeSw.7leS8V1CUGInfbyOWT4F5.Xuo7S2","","1212","Digital image","5","","","0","1","2020-11-09 00:07:16","2025-03-24 16:49:46");
+INSERT INTO users VALUES("21","modon","modon@gmail.com","$2y$10$7VpoeGMkP8QCvL5zLwFW..6MYJ5MRumDLDoX.TTQtClS561rpFHY.","","2222","modon company","5","","","0","1","2020-11-13 07:12:08","2025-03-24 16:49:46");
+INSERT INTO users VALUES("22","dhiman","dhiman@gmail.com","$2y$10$3mPygsC6wwnDtw/Sg85IpuExtUhgaHx52Lwp7Rz0.FNfuFdfKVpRq","","+8801111111101","lioncoders","5","","","0","1","2020-11-15 06:14:58","2025-03-24 16:49:46");
+INSERT INTO users VALUES("29","kishan@jkindia","kishan21790@gmail.com","$2y$10$4xnP.vidh/sRU2XIJkKNb.iNpjK0171pDe2cpubNNmqcHhAJ4EqV2","","9909594851","JK INDIA ENTERPRICE","2","","","1","0","2025-03-24 16:51:46","2025-03-24 16:52:01");
+INSERT INTO users VALUES("30","jaimin@jkindia","jaimindhimar29@gmail.com","$2y$10$aMVVhxge/Dr1J/IZLgibPOI7K8h8ajIog4QuWvowxKyjtBURRCK9u","","9909627712","JK INDIA ENTERPRICE","2","","","1","0","2025-03-24 16:53:01","2025-03-24 16:53:01");
+INSERT INTO users VALUES("31","dhaval@jkindia","patel.dhaval005066@gmail.com","$2y$10$TNjuTVwsg1MHIIipVRA/A.2Z4TxrtOUkw6YEbeiz2pXhRl3l.FBii","","9909922555","JK INDIA ENTERPRICE","2","","","1","0","2025-03-24 16:53:52","2025-03-24 16:53:52");
+INSERT INTO users VALUES("32","dip@jkindia","dhimmardip30@gmail.com","$2y$10$M5sv0oyKBxitmqcNaDiA/ONobUVENJXQjCg.lv95I5MpX7g6MSip.","","6352788086","","4","1","1","1","0","2025-03-24 17:02:14","2025-03-24 17:02:14");
+
+
+
+CREATE TABLE `variants` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO variants VALUES("1","S","2025-03-26 15:26:18","2025-03-26 15:26:18");
+INSERT INTO variants VALUES("2","M","2025-03-26 15:26:18","2025-03-26 15:26:18");
+INSERT INTO variants VALUES("3","L","2025-03-26 15:26:18","2025-03-26 15:26:18");
+
+
+
+CREATE TABLE `warehouses` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) NOT NULL,
+  `phone` varchar(191) DEFAULT NULL,
+  `email` varchar(191) DEFAULT NULL,
+  `address` text NOT NULL,
+  `is_active` tinyint(1) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO warehouses VALUES("1","Bardoli","8799066088","Jkindiaenterprise@gmail.com","A-126,127,128 , Seven Leaf Arcade, Dhamdod Road, Bardoli, Surat - 394601","1","2025-03-24 16:57:36","2025-03-24 16:57:36");
+

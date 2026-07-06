@@ -1,0 +1,195 @@
+# ================================
+# IMPORT LIBRARIES
+# ================================
+import pandas as pd
+import numpy as np
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder, StandardScaler
+
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+from sklearn.linear_model import LogisticRegression
+
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+
+import tensorflow as tf
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+
+# ================================
+# LOAD DATASET
+# ================================
+train_df = pd.read_csv("UNSW_NB15_training-set.csv")
+test_df = pd.read_csv("UNSW_NB15_testing-set.csv")
+
+df = pd.concat([train_df, test_df], axis=0)
+
+# ================================
+# DATA PREPROCESSING
+# ================================
+df = df.dropna()
+
+label_encoder = LabelEncoder()
+for col in df.select_dtypes(include=['object']).columns:
+    df[col] = label_encoder.fit_transform(df[col])
+
+X = df.drop('label', axis=1)
+y = df['label']
+
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# ================================
+# RANDOM FOREST
+# ================================
+rf = RandomForestClassifier(n_estimators=100)
+rf.fit(X_train, y_train)
+rf_pred = rf.predict(X_test)
+
+rf_acc = accuracy_score(y_test, rf_pred)
+rf_prec = precision_score(y_test, rf_pred)
+rf_rec = recall_score(y_test, rf_pred)
+rf_f1 = f1_score(y_test, rf_pred)
+
+# ================================
+# SVM
+# ================================
+svm = SVC()
+svm.fit(X_train, y_train)
+svm_pred = svm.predict(X_test)
+
+svm_acc = accuracy_score(y_test, svm_pred)
+svm_prec = precision_score(y_test, svm_pred)
+svm_rec = recall_score(y_test, svm_pred)
+svm_f1 = f1_score(y_test, svm_pred)
+
+# ================================
+# LOGISTIC REGRESSION
+# ================================
+lr = LogisticRegression(max_iter=1000)
+lr.fit(X_train, y_train)
+lr_pred = lr.predict(X_test)
+
+lr_acc = accuracy_score(y_test, lr_pred)
+lr_prec = precision_score(y_test, lr_pred)
+lr_rec = recall_score(y_test, lr_pred)
+lr_f1 = f1_score(y_test, lr_pred)
+
+# ================================
+# NEURAL NETWORK
+# ================================
+model = Sequential()
+model.add(Dense(64, activation='relu', input_shape=(X_train.shape[1],)))
+model.add(Dense(32, activation='relu'))
+model.add(Dense(1, activation='sigmoid'))
+
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+
+history = model.fit(X_train, y_train, epochs=10, batch_size=32, validation_split=0.2)
+
+nn_pred = (model.predict(X_test) > 0.5).astype(int)
+
+nn_acc = accuracy_score(y_test, nn_pred)
+nn_prec = precision_score(y_test, nn_pred)
+nn_rec = recall_score(y_test, nn_pred)
+nn_f1 = f1_score(y_test, nn_pred)
+
+# ================================
+# RESULTS TABLE
+# ================================
+results = pd.DataFrame({
+    "Model": ["Random Forest", "SVM", "Logistic Regression", "Neural Network"],
+    "Accuracy": [rf_acc, svm_acc, lr_acc, nn_acc],
+    "Precision": [rf_prec, svm_prec, lr_prec, nn_prec],
+    "Recall": [rf_rec, svm_rec, lr_rec, nn_rec],
+    "F1 Score": [rf_f1, svm_f1, lr_f1, nn_f1]
+})
+
+print(results)
+
+# ================================
+# CONFUSION MATRIX FUNCTION
+# ================================
+def plot_confusion(y_true, y_pred, title):
+    cm = confusion_matrix(y_true, y_pred)
+    plt.figure()
+    sns.heatmap(cm, annot=True, fmt='d')
+    plt.title(title)
+    plt.xlabel("Predicted")
+    plt.ylabel("Actual")
+    plt.show()
+
+plot_confusion(y_test, rf_pred, "Random Forest Confusion Matrix")
+plot_confusion(y_test, svm_pred, "SVM Confusion Matrix")
+plot_confusion(y_test, lr_pred, "Logistic Regression Confusion Matrix")
+plot_confusion(y_test, nn_pred, "Neural Network Confusion Matrix")
+
+# ================================
+# ACCURACY BAR GRAPH
+# ================================
+plt.figure()
+plt.bar(results["Model"], results["Accuracy"])
+plt.title("Model Accuracy Comparison")
+plt.xlabel("Model")
+plt.ylabel("Accuracy")
+plt.show()
+
+# ================================
+# PRECISION GRAPH
+# ================================
+plt.figure()
+plt.bar(results["Model"], results["Precision"])
+plt.title("Precision Comparison")
+plt.xlabel("Model")
+plt.ylabel("Precision")
+plt.show()
+
+# ================================
+# RECALL GRAPH
+# ================================
+plt.figure()
+plt.bar(results["Model"], results["Recall"])
+plt.title("Recall Comparison")
+plt.xlabel("Model")
+plt.ylabel("Recall")
+plt.show()
+
+# ================================
+# F1 SCORE GRAPH
+# ================================
+plt.figure()
+plt.bar(results["Model"], results["F1 Score"])
+plt.title("F1 Score Comparison")
+plt.xlabel("Model")
+plt.ylabel("F1 Score")
+plt.show()
+
+# ================================
+# NEURAL NETWORK ACCURACY GRAPH
+# ================================
+plt.figure()
+plt.plot(history.history['accuracy'])
+plt.plot(history.history['val_accuracy'])
+plt.title("NN Accuracy")
+plt.xlabel("Epoch")
+plt.ylabel("Accuracy")
+plt.legend(["Train", "Validation"])
+plt.show()
+
+# ================================
+# NEURAL NETWORK LOSS GRAPH
+# ================================
+plt.figure()
+plt.plot(history.history['loss'])
+plt.plot(history.history['val_loss'])
+plt.title("NN Loss")
+plt.xlabel("Epoch")
+plt.ylabel("Loss")
+plt.legend(["Train", "Validation"])
+plt.show()

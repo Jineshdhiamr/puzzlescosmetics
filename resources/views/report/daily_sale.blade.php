@@ -1,0 +1,133 @@
+@extends('layout.main')
+@section('content')
+<section>
+	<div class="container-fluid">
+		<div class="card" style="border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.04); overflow: hidden; border: none; padding: 20px;">
+			<div class="card-body">
+				{{ Form::open(['route' => ['report.dailySaleByWarehouse', $year, $month], 'method' => 'post', 'id' => 'report-form']) }}
+				<input type="hidden" name="warehouse_id_hidden" value="{{$warehouse_id}}">
+				<h4 class="text-center" style="font-weight: 700;">Daily Sale Report &nbsp;&nbsp;
+				<select class="selectpicker" id="warehouse_id" name="warehouse_id" data-style="btn-light">
+					<option value="0">All Warehouse</option>
+					@foreach($lims_warehouse_list as $warehouse)
+					<option value="{{$warehouse->id}}">{{$warehouse->name}}</option>
+					@endforeach
+				</select>
+				</h4>
+				{{ Form::close() }}
+				<div class="table-responsive mt-4">
+					<table class="table table-bordered table-modern" style="border-top: 1px solid #dee2e6; border-bottom: 1px solid #dee2e6;">
+						<thead>
+							<tr>
+								<th><a href="{{url('report/daily_sale/'.$prev_year.'/'.$prev_month)}}" class="btn btn-sm btn-outline-primary" style="border-radius: 8px;"><i class="fa fa-arrow-left"></i> Previous</a></th>
+						    	<th colspan="5" class="text-center" style="font-size: 1rem; font-weight: 700; color: #7c5cc4;">{{date("F", strtotime($year.'-'.$month.'-01')).' ' .$year}}</th>
+						    	<th class="text-right"><a href="{{url('report/daily_sale/'.$next_year.'/'.$next_month)}}" class="btn btn-sm btn-outline-primary" style="border-radius: 8px;">Next <i class="fa fa-arrow-right"></i></a></th>
+						    </tr>
+						</thead>
+					    <tbody>
+						    <tr>
+							    <td style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700;"><strong>Sunday</strong></td>
+							    <td style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700;"><strong>Monday</strong></td>
+							    <td style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700;"><strong>Tuesday</strong></td>
+							    <td style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700;"><strong>Wednesday</strong></td>
+							    <td style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700;"><strong>Thrusday</strong></td>
+							    <td style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700;"><strong>Friday</strong></td>
+							    <td style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700;"><strong>Saturday</strong></td>
+						    </tr>
+						    <?php
+						    	$i = 1;
+						    	$flag = 0;
+						    	while ($i <= $number_of_day) {
+						    		echo '<tr>';
+						    		for($j=1 ; $j<=7 ; $j++){
+						    			if($i > $number_of_day)
+						    				break;
+
+						    			if($flag){
+						    				if($year.'-'.$month.'-'.$i == date('Y').'-'.date('m').'-'.(int)date('d'))
+						    					echo '<td><p style="color:red"><strong>'.$i.'</strong></p>';
+						    				else
+						    					echo '<td><p><strong>'.$i.'</strong></p>';
+
+						    				if($total_discount[$i]){
+						    					echo '<strong>'."Product Discount".'</strong><br><span>'.$total_discount[$i].'</span><br><br>';
+						    				}
+						    				if($order_discount[$i]){
+						    					echo '<strong>'."Order Discount".'</strong><br><span>'.$order_discount[$i].'</span><br><br>';
+						    				}
+						    				if($total_tax[$i]){
+						    					echo '<strong>'."Product Tax".'</strong><br><span>'.$total_tax[$i].'</span><br><br>';
+						    				}
+						    				if($order_tax[$i]){
+						    					echo '<strong>'."Order Tax".'</strong><br><span>'.$order_tax[$i].'</span><br><br>';
+						    				}
+						    				if($shipping_cost[$i]){
+						    					echo '<strong>'."Shipping Cost".'</strong><br><span>'.$shipping_cost[$i].'</span><br><br>';
+						    				}
+						    				if($grand_total[$i]){
+						    					echo '<strong>'."grand total".'</strong><br><span>'.$grand_total[$i].'</span><br><br>';
+						    				}
+						    				echo '</td>';
+						    				$i++;
+						    			}
+						    			elseif($j == $start_day){
+						    				if($year.'-'.$month.'-'.$i == date('Y').'-'.date('m').'-'.(int)date('d'))
+						    					echo '<td><p style="color:red"><strong>'.$i.'</strong></p>';
+						    				else
+						    					echo '<td><p><strong>'.$i.'</strong></p>';
+
+						    				if($total_discount[$i]){
+						    					echo '<strong>'."Product Discount".'</strong><br><span>'.$total_discount[$i].'</span><br><br>';
+						    				}
+						    				if($order_discount[$i]){
+						    					echo '<strong>'."Order Discount".'</strong><br><span>'.$order_discount[$i].'</span><br><br>';
+						    				}
+						    				if($total_tax[$i]){
+						    					echo '<strong>'."Product Tax".'</strong><br><span>'.$total_tax[$i].'</span><br><br>';
+						    				}
+						    				if($order_tax[$i]){
+						    					echo '<strong>'."Order Tax".'</strong><br><span>'.$order_tax[$i].'</span><br><br>';
+						    				}
+						    				if($shipping_cost[$i]){
+						    					echo '<strong>'."Shipping Cost".'</strong><br><span>'.$shipping_cost[$i].'</span><br><br>';
+						    				}
+						    				if($grand_total[$i]){
+						    					echo '<strong>'."grand total".'</strong><br><span>'.$grand_total[$i].'</span><br><br>';
+						    				}
+						    				echo '</td>';
+						    				$flag = 1;
+						    				$i++;
+						    				continue;
+						    			}
+						    			else {
+						    				echo '<td></td>';
+						    			}
+						    		}
+						    	    echo '</tr>';
+						    	}
+						    ?>
+					    </tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+@endsection
+
+@push('scripts')
+<script type="text/javascript">
+
+	$("ul#report").siblings('a').attr('aria-expanded','true');
+    $("ul#report").addClass("show");
+    $("ul#report #daily-sale-report-menu").addClass("active");
+
+	$('#warehouse_id').val($('input[name="warehouse_id_hidden"]').val());
+	$('.selectpicker').selectpicker('refresh');
+
+	$('#warehouse_id').on("change", function(){
+		$('#report-form').submit();
+	});
+</script>
+@endpush
